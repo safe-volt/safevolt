@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Volt</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#232826;--mute:#667068;--line:#dfeadb;--bg:#f4f9ee;--g:#3fa50f;--g2:#8bd91a;--gd:#2d7d09;--wa:#25d366;--red:#d9480f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.num{font-family:Rajdhani,'Hind Siliguri',sans-serif}
+
+/* হেডার */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem}
+.brand img{height:46px;width:auto;mix-blend-mode:multiply}
+.mark{height:40px;width:40px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center}
+.sw{flex:1;min-width:240px;position:relative}
+.sw input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:10px 16px 10px 42px;font-size:1rem}
+.sw input:focus{border-color:var(--g);outline:0;box-shadow:0 0 0 4px rgba(63,165,15,.15)}
+.sw::before{content:"🔍";position:absolute;left:15px;top:9px;font-size:1rem}
+.cartbtn{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border:0;border-radius:99px;padding:9px 16px;font-weight:600;display:flex;gap:8px;align-items:center}
+.cartbtn.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.14)}}
+.badge{background:#fff;color:var(--gd);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.85rem;padding:0 6px;font-weight:700}
+.cats{max-width:1180px;margin:auto;padding:2px 14px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cat{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 16px;font-weight:500;transition:.15s}
+.cat:hover{border-color:var(--g)}
+.cat.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* হিরো */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#fff 0%,#eaf6dc 55%,#d3ecb0 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(63,165,15,.06) 60px 120px)}
+.hi{position:relative;max-width:1180px;margin:auto;padding:34px 14px;display:flex;align-items:center;gap:20px}
+.ht{flex:1}
+.ht h1{font-size:clamp(1.7rem,5vw,2.9rem);line-height:1.2;font-weight:700}
+.ht h1 em{font-style:normal;color:var(--g)}
+.ht p{color:var(--mute);margin:10px 0 18px;max-width:46ch}
+.hb{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:11px 22px;font-weight:600;text-decoration:none;display:inline-block}
+.b1{background:var(--ink);color:#fff}.b2{background:var(--wa);color:#073b1d}
+.bolt{width:min(220px,34vw);flex:none}
+.bolt .ring{transform-origin:100px 100px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* টুলবার ও পণ্য */
+main{max-width:1180px;margin:auto;padding:18px 14px 50px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bar h2{font-size:1.2rem}.bar small{color:var(--mute);font-weight:400;font-size:.9rem}
+.sort{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(45,125,9,.15)}
+.im{position:relative;cursor:pointer;overflow:hidden}
+.im img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .35s}
+.card:hover .im img{transform:scale(1.06)}
+.tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:600}
+.tag.out{background:#555}
+.info{padding:12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.code{font-size:.8rem;color:var(--mute)}
+.name{font-weight:600;cursor:pointer}
+.desc{font-size:.88rem;color:var(--mute);flex:1}
+.price{font-weight:700;color:var(--gd);font-size:1.3rem}
+.price s{color:#999;font-size:.95rem;font-weight:600;margin-left:6px}
+.price small{font-family:'Hind Siliguri';font-size:.8rem;color:var(--mute);font-weight:400}
+.buy{display:flex;gap:8px;margin-top:8px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.qty button{width:32px;height:36px;border:0;background:none;font-size:1.2rem}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.add{flex:1;border:0;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border-radius:10px;font-weight:600;padding:8px}
+.add:hover{filter:brightness(1.08)}
+.add:disabled{background:#bbb;cursor:not-allowed}
+.empty{text-align:center;color:var(--mute);padding:50px 10px;grid-column:1/-1}
+
+/* প্যানেল ও মডাল */
+.shade{position:fixed;inset:0;background:rgba(20,30,20,.5);z-index:40;display:none}
+.shade.open{display:block}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:50;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s}
+.panel.open{transform:none}
+.ph{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1.1rem}
+.x{border:0;background:none;font-size:1.7rem;line-height:1}
+.items{flex:1;overflow-y:auto;padding:6px 16px}
+.item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.item img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.item .t{flex:1;min-width:0;font-size:.92rem}
+.item .t b{display:block}.item .t small{color:var(--mute);display:block}
+.del{border:0;background:none;color:var(--red);font-size:1.15rem}
+.pf{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:8px;background:var(--bg)}
+.pf input,.pf textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;background:#fff}
+.err{color:var(--red);font-size:.85rem;min-height:1em}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem}
+.order{border:0;background:var(--wa);color:#073b1d;font-weight:700;border-radius:12px;padding:12px;font-size:1.05rem}
+.order:disabled{opacity:.5;cursor:not-allowed}
+.mw{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(20,30,20,.55)}
+.mw.open{display:flex}
+.modal{background:#fff;border-radius:20px;width:min(760px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;animation:pop .22s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.gal{position:relative;background:#eef6e3;display:flex;flex-direction:column}
+.gal .main{width:100%;flex:1;object-fit:cover;min-height:260px;display:block}
+.th{display:flex;gap:6px;padding:8px;overflow-x:auto;background:#fff}
+.th img{width:54px;height:54px;flex:none;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.65}
+.th img.on{border-color:var(--g);opacity:1}
+.arr{position:absolute;top:40%;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.arr.l{left:8px}.arr.r{right:8px}
+.pc{position:absolute;bottom:8px;right:8px;background:rgba(35,40,38,.75);color:#fff;border-radius:99px;padding:0 9px;font-size:.78rem}
+.md{padding:20px;display:flex;flex-direction:column;gap:8px}
+.md .x{position:absolute;top:8px;right:12px;background:#fff;border-radius:50%;width:34px;height:34px}
+.md h3{font-size:1.3rem}
+.og b{display:block;font-size:.9rem;margin-bottom:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:3px 14px;font-size:.92rem}
+.chip.on{border-color:var(--g);background:#ecf8dd;color:var(--gd);font-weight:600}
+.ask{color:var(--gd);font-size:.9rem;text-align:center}
+
+/* ফুটার, ভাসমান বাটন, টোস্ট */
+footer{background:var(--ink);color:#cfd8d1;padding:26px 14px 90px}
+.fi{max-width:1180px;margin:auto;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.fi b{color:#fff;font-size:1.1rem}.fi a{color:var(--g2);text-decoration:none;margin-right:14px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--wa);animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.5);opacity:0}}
+.fab svg{width:32px;height:32px;fill:#fff}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;z-index:70;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.desc{display:none}.bolt{display:none}.modal{grid-template-columns:1fr}.gal .main{min-height:0;aspect-ratio:16/10;flex:none}.cartbtn .lbl{display:none}.brand img{height:40px}.mw{align-items:flex-end;padding:0}.modal{border-radius:20px 20px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand" id="brand"></div>
+    <div class="sw"><input id="q" type="search" placeholder="পণ্যের কোড বা নাম দিয়ে খুঁজুন…" autocomplete="off"></div>
+    <button class="cartbtn" id="openCart" aria-label="কার্ট দেখুন">🛒 <span class="lbl">কার্ট</span><span class="badge num" id="cnt">0</span></button>
+  </div>
+  <nav class="cats" id="cats" aria-label="ক্যাটালগ"></nav>
+</header>
+
+<section class="hero">
+  <div class="hi">
+    <div class="ht">
+      <h1 id="hTitle"></h1>
+      <p id="hSub"></p>
+      <div class="hb"><a class="btn b1" href="#shop">পণ্য দেখুন</a><a class="btn b2" id="heroWa" target="_blank" rel="noopener">হোয়াটসঅ্যাপে কথা বলুন</a></div>
+    </div>
+    <svg class="bolt" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bd91a"/><stop offset="1" stop-color="#2d7d09"/></linearGradient></defs>
+      <circle class="ring" cx="100" cy="100" r="88" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="380 180"/>
+      <path d="M38 50 L128 88 L104 100 L156 148 L68 118 L96 106 Z" fill="url(#lg)"/>
+    </svg>
+  </div>
+</section>
+
+<main id="shop">
+  <div class="bar">
+    <h2><span id="title"></span> <small id="count"></small></h2>
+    <select class="sort" id="sort" aria-label="সাজান">
+      <option value="new">সর্বশেষ (নতুন আগে)</option>
+      <option value="asc">দাম: কম থেকে বেশি</option>
+      <option value="desc">দাম: বেশি থেকে কম</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="fi">
+    <div><b id="fName"></b><br><span id="fTag"></span></div>
+    <div><a id="fFb" target="_blank" rel="noopener">ফেসবুক পেজ</a><a id="fWa" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a></div>
+  </div>
+</footer>
+
+<a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপে মেসেজ করুন"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3.200 29l7.100-1.900c1.900 1 4 1.6 6.2 1.6 6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3zm0 22.900c-2 0-3.900-.6-5.500-1.600l-.4-.2-4.200 1.100 1.100-4.100-.3-.4a10.300 10.300 0 0 1-1.600-5.500C5.100 9.500 10 4.800 16 4.800s10.900 4.700 10.900 10.700S22 25.900 16 25.900zm6-7.800c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100 2.100 3.300 5.200 4.600c1.900.8 2.700.9 3.600.8.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
+
+<div class="shade" id="shade"></div>
+<aside class="panel" id="panel" aria-label="কার্ট">
+  <div class="ph"><span>আপনার কার্ট</span><button class="x" id="closeCart" aria-label="বন্ধ করুন">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="pf">
+    <input id="cName" placeholder="আপনার নাম *" autocomplete="name">
+    <input id="cPhone" type="tel" placeholder="মোবাইল নম্বর *" autocomplete="tel">
+    <textarea id="cAddr" rows="2" placeholder="ঠিকানা *" autocomplete="street-address"></textarea>
+    <div class="err" id="err"></div>
+    <div class="total"><span>মোট</span><span class="num" id="total"></span></div>
+    <button class="order" id="orderBtn">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
+  </div>
+</aside>
+<div class="mw" id="mw"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ★ আপনার তথ্য এখানে সেট করুন — শুধু এই অংশটুকু বদলালেই হবে ★
+   ============================================================ */
+
+// ১) ওয়েবসাইটের নাম (ট্যাব, ফুটার ও হোয়াটসঅ্যাপ মেসেজে দেখাবে)
+const SHOP_NAME = "Safe Volt";
+
+// ২) লোগো — logo.png ফাইলটি index.html এর পাশের ফোল্ডারেই রাখুন।
+//    লোগো বদলাতে চাইলে একই নামে নতুন ছবি দিন, অথবা এখানে অন্য ফাইলের নাম/লিংক লিখুন।
+//    (ট্যাবের ছোট আইকন: favicon.png ফাইল)
+const LOGO_URL = "logo.png";
+
+// ৩) হোয়াটসঅ্যাপ নম্বর — দেশের কোড সহ, + ও স্পেস ছাড়া
+const WHATSAPP_NUMBER = "8801581834535";
+
+// ৪) ফেসবুক পেজের লিংক
+const FB_URL = "https://www.facebook.com/profile.php?id=61592605972720&mibextid=ZbWKwL";
+
+// ৫) হিরো (উপরের বড় অংশ) ও ফুটারের লেখা
+const HERO_TITLE = "নিরাপদ বিদ্যুৎ, <em>নির্ভরযোগ্য</em> সেবা";
+const HERO_SUB = "কোড বা নাম দিয়ে পণ্য খুঁজুন, পছন্দমতো অপশন বেছে নিন, তারপর এক ক্লিকে হোয়াটসঅ্যাপে অর্ডার পাঠান।";
+const TAGLINE = "Reliability You Need";
+
+// ৬) টাকার চিহ্ন
+const CURRENCY = "৳";
+
+// ৭) পণ্যের তালিকা
+//  code: পণ্যের কোড | name: নাম | cat: ক্যাটালগ | price: দাম | old: আগের দাম (ঐচ্ছিক, দিলে ছাড়ের ব্যাজ আসবে)
+//  date: যোগ করার তারিখ (সর্বশেষ সর্টিংয়ের জন্য, বছর-মাস-দিন) | desc: হালকা বিবরণ
+//  imgs: একাধিক ছবি, যেমন imgs:["p1-a.jpg","p1-b.jpg","p1-c.jpg"] (ফাইলের নাম বা লিংক; প্রথমটা মূল ছবি)
+//  img: শুধু একটা ছবি থাকলে এটা দিন | দুটোই খালি রাখলে সাময়িক ছবি | icon: সাময়িক ছবির ইমোজি
+//  stock: false দিলে "স্টক শেষ" দেখাবে (ঐচ্ছিক)
+//  options: (ঐচ্ছিক) যেমন আকার/রং। প্রতিটি মানের p = দামের পার্থক্য (বেশি হলে +, কম হলে -, একই হলে 0)
+//           ফরম্যাট: {l:"অপশনের নাম", v:[ ["মান", দামের পার্থক্য], ["মান", দামের পার্থক্য] ]}
+const PRODUCTS = [
+  {code:"L001", name:"এলইডি বাল্ব", cat:"লাইট", price:120, old:150, date:"2026-12-10", icon:"💡", desc:"কম বিদ্যুৎ খরচে উজ্জ্বল আলো।", imgs:["https://i.postimg.cc/3JYKYhvb/file-00000000dd4c8211aaec95a09031c64e.png","",""],
+   options:[{l:"ওয়াট", v:[["৯ ওয়াট",-20],["১২ ওয়াট",0],["১৮ ওয়াট",60]]},{l:"আলো", v:[["ওয়ার্ম হোয়াইট",0],["ডে-লাইট",0]]}]},
+  {code:"L002", name:"এলইডি প্যানেল লাইট", cat:"লাইট", price:480, date:"2026-12-05", icon:"🔆", desc:"সিলিংয়ের জন্য স্লিম ও আধুনিক ডিজাইন।", img:"https://i.postimg.cc/VsT68pRs/1200w.webp",
+   options:[{l:"আকার", v:[["৬ ইঞ্চি",0],["১২ ইঞ্চি",350]]}]},
+  {code:"S001", name:"মডুলার সুইচ বোর্ড", cat:"সুইচ ও সকেট", price:260, date:"2026-11-28", icon:"🔌", desc:"মজবুত বডি, মসৃণ সুইচ।", img:"",
+   options:[{l:"গ্যাং", v:[["১ গ্যাং",0],["২ গ্যাং",40],["৪ গ্যাং",120]]}]},
+  {code:"S002", name:"৩-পিন সকেট ১৬A", cat:"সুইচ ও সকেট", price:180, date:"2026-11-20", icon:"🔌", desc:"ভারী লোডের জন্য নিরাপদ সকেট।", img:""},
+  {code:"W001", name:"কপার ওয়্যার", cat:"তার ও ক্যাবল", price:2400, date:"2026-12-12", icon:"🧵", desc:"খাঁটি কপার, পিভিসি ইনসুলেশন।", imgs:["",""],
+   options:[{l:"রং", v:[["লাল",0],["কালো",0],["নীল",0]]},{l:"দৈর্ঘ্য", v:[["৪৫ মিটার",-1150],["৯০ মিটার",0]]}]},
+  {code:"W002", name:"এক্সটেনশন বোর্ড", cat:"তার ও ক্যাবল", price:650, old:750, date:"2026-12-01", icon:"🔋", desc:"ওভারলোড সুরক্ষা সহ মাল্টি সকেট।", img:"",
+   options:[{l:"তারের দৈর্ঘ্য", v:[["৩ মিটার",0],["৫ মিটার",120]]}]},
+  {code:"M001", name:"এমসিবি সার্কিট ব্রেকার", cat:"সুরক্ষা সামগ্রী", price:420, date:"2026-12-08", icon:"🛡️", desc:"শর্ট সার্কিট ও ওভারলোড থেকে সুরক্ষা।", img:"",
+   options:[{l:"ক্ষমতা", v:[["১০A",0],["১৬A",0],["২০A",30],["৩২A",80]]}]},
+  {code:"M002", name:"সার্জ প্রটেক্টর", cat:"সুরক্ষা সামগ্রী", price:900, date:"2026-10-30", icon:"⚡", desc:"ভোল্টেজ স্পাইক থেকে যন্ত্র রক্ষা করে।", img:"", stock:false}
+];
+
+/* ============================================================
+   এর নিচের কোড সাধারণত বদলানোর দরকার নেই
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const ALL = "সব পণ্য", WA = `https://wa.me/${WHATSAPP_NUMBER}`;
+let cat = ALL, query = "", sortBy = "new", pick = {}, cart = {}, M = null;
+// কার্ট সেভ: প্রথমে localStorage, সেটা বন্ধ থাকলে window.name (ট্যাব খোলা থাকলে রিফ্রেশে থাকবে)
+function loadCart(){
+  try { const v = localStorage.getItem("svcart"); if(v) return JSON.parse(v); } catch(e) {}
+  try { if(window.name.startsWith("svcart:")) return JSON.parse(window.name.slice(7)); } catch(e) {}
+  return {};
+}
+cart = loadCart();
+const save = () => {
+  const s = JSON.stringify(cart);
+  try { localStorage.setItem("svcart", s); } catch(e) {}
+  try { window.name = "svcart:" + s; } catch(e) {}
+};
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const byCode = c => PRODUCTS.find(p => p.code === c);
+
+function ph(p,i=0){
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f2fae6'/><stop offset='1' stop-color='#${['cfe9a8','b9e07f','dff0c4','c6e8e1'][i%4]}'/></linearGradient></defs><rect width='400' height='300' fill='url(#g)'/><text x='200' y='175' font-size='110' text-anchor='middle'>${p.icon||"📦"}</text><text x='200' y='270' font-size='24' text-anchor='middle' fill='#2d7d09' font-family='sans-serif' font-weight='700'>${p.code}${i?' · ছবি '+(i+1):''}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+const imgList = p => (p.imgs && p.imgs.length ? p.imgs : [p.img || ""]).map((u,i) => u || ph(p,i));
+const imgOf = p => imgList(p)[0];
+const unit = (p, sel) => p.price + (p.options||[]).reduce((s,o) => s + (o.v.find(x => x[0] === sel[o.l]) || [0,0])[1], 0);
+const optText = (p, sel) => (p.options||[]).map(o => `${o.l}: ${sel[o.l]}`).join(", ");
+function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 1600); }
+
+// স্থির অংশ
+document.title = SHOP_NAME + " | " + TAGLINE;
+$("brand").innerHTML = LOGO_URL ? `<img src="${esc(LOGO_URL)}" alt="${esc(SHOP_NAME)}">` : `<div class="mark">⚡</div><span>${esc(SHOP_NAME)}</span>`;
+$("hTitle").innerHTML = HERO_TITLE; $("hSub").textContent = HERO_SUB;
+$("fName").textContent = SHOP_NAME; $("fTag").textContent = TAGLINE;
+$("heroWa").href = $("waFab").href = $("fWa").href = WA; $("fFb").href = FB_URL;
+
+// ক্যাটালগ
+function renderCats(){
+  $("cats").innerHTML = [ALL, ...new Set(PRODUCTS.map(p => p.cat))].map(c => `<button class="cat ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+$("cats").onclick = e => { const b = e.target.closest(".cat"); if(!b) return; cat = b.dataset.c; $("q").value = query = ""; renderCats(); renderProducts(); };
+$("q").oninput = e => { query = e.target.value.trim().toLowerCase(); renderProducts(); };
+$("sort").onchange = e => { sortBy = e.target.value; renderProducts(); };
+
+// পণ্য
+function renderProducts(){
+  let list = query ? PRODUCTS.filter(p => p.code.toLowerCase().includes(query) || p.name.toLowerCase().includes(query))
+                   : PRODUCTS.filter(p => cat === ALL || p.cat === cat);
+  list = [...list].sort((a,b) => sortBy === "asc" ? a.price - b.price : sortBy === "desc" ? b.price - a.price : b.date.localeCompare(a.date));
+  $("title").textContent = query ? `"${query}" এর ফলাফল` : cat;
+  $("count").textContent = `(${list.length}টি পণ্য)`;
+  $("grid").innerHTML = list.length ? list.map(p => {
+    const out = p.stock === false, opt = p.options && p.options.length;
+    const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+    return `<article class="card">
+      <div class="im" data-o="${p.code}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${imgList(p).length > 1 ? `<span class="pc">📷 ${imgList(p).length}</span>` : ""}${out ? '<span class="tag out">স্টক শেষ</span>' : off ? `<span class="tag">${off}% ছাড়</span>` : ""}</div>
+      <div class="info">
+        <span class="code">কোড: ${esc(p.code)}</span>
+        <span class="name" data-o="${p.code}">${esc(p.name)}</span>
+        <span class="desc">${esc(p.desc)}</span>
+        <span class="price num">${opt ? '<small>শুরু </small>' : ''}${CURRENCY}${p.price}${p.old ? `<s>${CURRENCY}${p.old}</s>` : ""}</span>
+        <div class="buy">${opt ? `<button class="add" data-o="${p.code}" ${out?"disabled":""}>${out ? "স্টক শেষ" : "অপশন বেছে নিন"}</button>` : `
+          <div class="qty"><button data-a="dec" data-c="${p.code}" aria-label="কমান">−</button><span class="num" id="pq-${p.code}">${pick[p.code]||1}</span><button data-a="inc" data-c="${p.code}" aria-label="বাড়ান">+</button></div>
+          <button class="add" data-a="add" data-c="${p.code}" ${out?"disabled":""}>${out ? "স্টক শেষ" : "কার্টে যোগ করুন"}</button>`}</div>
+      </div></article>`;
+  }).join("") : `<div class="empty">কোনো পণ্য পাওয়া যায়নি। অন্য কোড বা নাম দিয়ে খুঁজুন।</div>`;
+}
+function addCart(p, sel, qty){
+  const o = optText(p, sel), k = p.code + "|" + o;
+  cart[k] = cart[k] || {code:p.code, opt:o, price:unit(p, sel), qty:0};
+  cart[k].qty += qty; save(); renderCart();
+  $("openCart").classList.remove("bump"); void $("openCart").offsetWidth; $("openCart").classList.add("bump");
+  toast("কার্টে যোগ হয়েছে ✓");
+}
+$("grid").onclick = e => {
+  const o = e.target.closest("[data-o]"); if(o) return openModal(o.dataset.o);
+  const b = e.target.closest("button[data-a]"); if(!b) return;
+  const c = b.dataset.c, a = b.dataset.a;
+  if(a === "inc") pick[c] = (pick[c]||1) + 1;
+  if(a === "dec") pick[c] = Math.max(1, (pick[c]||1) - 1);
+  if(a === "add"){ addCart(byCode(c), {}, pick[c]||1); pick[c] = 1; }
+  $("pq-"+c).textContent = pick[c];
+};
+
+// পণ্যের বিস্তারিত ও অপশন
+function openModal(code){
+  const p = byCode(code); M = {p, sel:{}, qty:1, i:0};
+  (p.options||[]).forEach(o => M.sel[o.l] = o.v[0][0]);
+  drawModal(); $("mw").classList.add("open");
+}
+function drawModal(){
+  const {p, sel, qty} = M, out = p.stock === false;
+  const im = imgList(p);
+  $("modal").innerHTML = `<div class="gal"><img class="main" src="${esc(im[M.i])}" alt="${esc(p.name)}">${im.length > 1 ? `<button class="arr l" data-m="prev" aria-label="আগের ছবি">‹</button><button class="arr r" data-m="next" aria-label="পরের ছবি">›</button><div class="th">${im.map((u,i) => `<img class="${i===M.i?'on':''}" src="${esc(u)}" data-m="img" data-i="${i}" alt="ছবি ${i+1}">`).join("")}</div>` : ""}</div>
+  <div class="md"><button class="x" data-m="close" aria-label="বন্ধ করুন">×</button>
+    <span class="code">কোড: ${esc(p.code)} • ${esc(p.cat)}</span><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
+    ${(p.options||[]).map(o => `<div class="og"><b>${esc(o.l)}</b><div class="chips">${o.v.map(v => `<button class="chip ${sel[o.l]===v[0]?'on':''}" data-m="opt" data-l="${esc(o.l)}" data-v="${esc(v[0])}">${esc(v[0])}${v[1] ? ` <span class="num">(${v[1]>0?'+':'−'}${CURRENCY}${Math.abs(v[1])})</span>` : ""}</button>`).join("")}</div></div>`).join("")}
+    <div class="price num" style="font-size:1.7rem">${CURRENCY}${unit(p, sel) * qty}</div>
+    <div class="buy"><div class="qty"><button data-m="dec">−</button><span class="num">${qty}</span><button data-m="inc">+</button></div>
+    <button class="add" data-m="add" ${out?"disabled":""}>${out ? "স্টক শেষ" : "কার্টে যোগ করুন"}</button></div>
+    <a class="ask" target="_blank" rel="noopener" href="${WA}?text=${encodeURIComponent(`এই পণ্য সম্পর্কে জানতে চাই: ${p.code} - ${p.name}`)}">এই পণ্য নিয়ে হোয়াটসঅ্যাপে জিজ্ঞাসা করুন</a>
+  </div>`;
+}
+$("modal").onclick = e => {
+  const b = e.target.closest("[data-m]"); if(!b) return;
+  const m = b.dataset.m;
+  if(m === "close") return closeModal();
+  const n = imgList(M.p).length;
+  if(m === "img") M.i = +b.dataset.i;
+  if(m === "next") M.i = (M.i + 1) % n;
+  if(m === "prev") M.i = (M.i + n - 1) % n;
+  if(m === "opt") M.sel[b.dataset.l] = b.dataset.v;
+  if(m === "inc") M.qty++;
+  if(m === "dec") M.qty = Math.max(1, M.qty - 1);
+  if(m === "add"){ addCart(M.p, M.sel, M.qty); return closeModal(); }
+  drawModal();
+};
+const closeModal = () => $("mw").classList.remove("open");
+$("mw").onclick = e => { if(e.target.id === "mw") closeModal(); };
+
+// কার্ট
+function renderCart(){
+  const keys = Object.keys(cart).filter(k => byCode(cart[k].code));
+  let total = 0, count = 0;
+  $("items").innerHTML = keys.length ? keys.map(k => {
+    const it = cart[k], p = byCode(it.code); total += it.price * it.qty; count += it.qty;
+    return `<div class="item"><img src="${esc(imgOf(p))}" alt="">
+      <div class="t"><b>${esc(p.name)}</b><small>কোড: ${esc(p.code)}${it.opt ? " • " + esc(it.opt) : ""}</small><small class="num">${CURRENCY}${it.price} × ${it.qty} = ${CURRENCY}${it.price*it.qty}</small></div>
+      <div class="qty"><button data-a="dec" data-k="${esc(k)}" aria-label="কমান">−</button><span class="num">${it.qty}</span><button data-a="inc" data-k="${esc(k)}" aria-label="বাড়ান">+</button></div>
+      <button class="del" data-a="del" data-k="${esc(k)}" aria-label="মুছুন">🗑</button></div>`;
+  }).join("") : `<div class="empty">আপনার কার্ট খালি।</div>`;
+  $("cnt").textContent = count; $("total").textContent = CURRENCY + total; $("orderBtn").disabled = !keys.length;
+}
+$("items").onclick = e => {
+  const b = e.target.closest("button[data-a]"); if(!b) return;
+  const k = b.dataset.k, a = b.dataset.a;
+  if(a === "inc") cart[k].qty++;
+  if(a === "dec") cart[k].qty = Math.max(1, cart[k].qty - 1);
+  if(a === "del") delete cart[k];
+  save(); renderCart();
+};
+const panel = o => { $("panel").classList.toggle("open", o); $("shade").classList.toggle("open", o); };
+$("openCart").onclick = () => panel(true);
+$("closeCart").onclick = $("shade").onclick = () => panel(false);
+document.onkeydown = e => { if(e.key === "Escape"){ panel(false); closeModal(); } };
+
+// হোয়াটসঅ্যাপে অর্ডার
+$("orderBtn").onclick = () => {
+  const n = $("cName").value.trim(), ph = $("cPhone").value.trim(), ad = $("cAddr").value.trim();
+  if(!n || !ph || !ad){ $("err").textContent = "নাম, মোবাইল নম্বর ও ঠিকানা দিন।"; return; }
+  $("err").textContent = "";
+  let total = 0;
+  const lines = Object.keys(cart).filter(k => byCode(cart[k].code)).map((k, i) => {
+    const it = cart[k], p = byCode(it.code); total += it.price * it.qty;
+    return `${i+1}. কোড: ${p.code} | ${p.name}${it.opt ? " | " + it.opt : ""} | পরিমাণ: ${it.qty} | ${CURRENCY}${it.price * it.qty}`;
+  });
+  const msg = `আসসালামু আলাইকুম, ${SHOP_NAME} থেকে আমি অর্ডার করতে চাই:\n\n${lines.join("\n")}\n\nমোট: ${CURRENCY}${total}\n\nনাম: ${n}\nমোবাইল: ${ph}\nঠিকানা: ${ad}`;
+  window.open(`${WA}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+renderCats(); renderProducts(); renderCart();
+</script>
+</body>
+</html>
