@@ -78,6 +78,8 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .qty button{width:32px;height:36px;border:0;background:none;font-size:1.2rem}
 .qty span{min-width:24px;text-align:center;font-weight:700}
 .qty input{width:42px;height:36px;padding:0;border:0;background:transparent;text-align:center;font-weight:700}
+.qty input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.qty input[type=number]::-webkit-inner-spin-button,.qty input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .add{flex:1;border:0;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border-radius:10px;font-weight:600;padding:8px}
 .add:hover{filter:brightness(1.08)}
 .add:disabled{background:#bbb;cursor:not-allowed}
@@ -174,7 +176,7 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
   .cartbtn{flex:none;min-height:42px;padding:9px 10px}
   .qty button{width:28px}
   .qty input{width:36px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:10px}.bolt{display:none}.modal{grid-template-columns:1fr}.gal .main{min-height:0;aspect-ratio:1/1;object-fit:contain;flex:none}.cartbtn .lbl{display:none}.brand img{height:40px}.mw{align-items:flex-end;padding:0}.modal{border-radius:20px 20px 0 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bolt{display:none}.modal{grid-template-columns:1fr}.gal .main{min-height:0;aspect-ratio:1/1;object-fit:contain;flex:none}.cartbtn .lbl{display:none}.brand img{height:40px}.mw{align-items:flex-end;padding:0}.modal{border-radius:20px 20px 0 0}
   footer{padding-bottom:64px}
   .fi{grid-template-columns:minmax(0,1fr) auto;gap:8px}
   .fi>div:first-child{grid-column:1;grid-row:1}
@@ -185,7 +187,14 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
   .pagination button{padding:6px 8px}
   .topfab{right:22px;bottom:82px}
 }
-@media(max-width:420px){.grid{grid-template-columns:1fr}}
+@media(max-width:420px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .info{padding:9px}
+  .card .buy{gap:4px;flex-wrap:wrap}
+  .card .buy .qty{width:100%;justify-content:center}
+  .card .buy .add{min-width:0;padding:8px 4px}
+  .card .buy .cancel{width:26px;padding:0}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -451,7 +460,7 @@ $("grid").onclick = e => {
   const o = e.target.closest("[data-o]"); if(o) return openModal(o.dataset.o);
   const b = e.target.closest("button[data-a]"); if(!b) return;
   const c = b.dataset.c, a = b.dataset.a;
-  if(a === "choose"){ quickAdd[c] = true; renderProducts(); $("pq-"+c).focus(); $("pq-"+c).select(); return; }
+  if(a === "choose"){ quickAdd[c] = true; renderProducts(); return; }
   if(a === "cancel"){ delete quickAdd[c]; renderProducts(); return; }
   if(a === "inc") pick[c] = (pick[c]||1) + 1;
   if(a === "dec") pick[c] = Math.max(1, (pick[c]||1) - 1);
