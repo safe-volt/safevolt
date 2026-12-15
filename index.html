@@ -59,7 +59,7 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .bar h2{font-size:1.2rem}.bar small{color:var(--mute);font-weight:400;font-size:.9rem}
 .sort{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(45,125,9,.15)}
 .im{position:relative;cursor:pointer;overflow:hidden}
 .im img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .35s}
@@ -75,6 +75,7 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .price s{color:#999;font-size:.95rem;font-weight:600;margin-left:6px}
 .price small{font-family:'Hind Siliguri';font-size:.8rem;color:var(--mute);font-weight:400}
 .buy{display:flex;gap:8px;margin-top:8px}
+.info .buy{margin-top:auto;padding-top:8px}
 .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 .qty button{width:32px;height:36px;border:0;background:none;font-size:1.2rem}
 .qty span{min-width:24px;text-align:center;font-weight:700}
@@ -129,11 +130,8 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .th{display:flex;gap:6px;padding:8px;overflow-x:auto;background:#fff}
 .th img{width:54px;height:54px;flex:none;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.65}
 .th img.on{border-color:var(--g);opacity:1}
-.arr{position:absolute;top:40%;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.arr.l{left:8px}.arr.r{right:8px}
-.pc{position:absolute;bottom:8px;right:8px;background:rgba(35,40,38,.75);color:#fff;border-radius:99px;padding:0 9px;font-size:.78rem}
 .md{padding:20px;display:flex;flex-direction:column;gap:8px}
-.md .x{position:absolute;top:8px;right:12px;background:#fff;border-radius:50%;width:34px;height:34px}
+.md .x{position:sticky;top:8px;align-self:flex-end;z-index:3;margin:-8px -8px -42px 0;background:#fff;border-radius:50%;width:34px;height:34px}
 .md h3{font-size:1.3rem}
 .md .buy{position:sticky;bottom:0;z-index:2;margin-top:auto;padding:10px 0;background:#fff;border-top:1px solid var(--line)}
 .og b{display:block;font-size:.9rem;margin-bottom:4px}
@@ -267,7 +265,7 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
     <div class="items" id="items"></div>
     <div class="pf">
       <input id="cName" placeholder="আপনার নাম *" autocomplete="name">
-      <input id="cPhone" type="tel" placeholder="মোবাইল নম্বর *" autocomplete="tel">
+      <input id="cPhone" type="tel" inputmode="numeric" placeholder="মোবাইল নম্বর *" autocomplete="tel">
       <textarea id="cAddr" rows="2" placeholder="ঠিকানা *" autocomplete="street-address"></textarea>
       <div class="err" id="err"></div>
     </div>
@@ -312,6 +310,7 @@ async function initializeStorefront() {
         option.v.every(value => Array.isArray(value) && typeof value[0] === "string" && Number.isFinite(value[1]))));
     const productsValid = Array.isArray(data.products) && data.products.every(validProduct);
     if (!Number.isSafeInteger(settings.pageSize) || settings.pageSize < 1 ||
+        (settings.showDiscountPercentage !== undefined && typeof settings.showDiscountPercentage !== "boolean") ||
         !Array.isArray(settings.footerLinks) ||
         !settings.footerLinks.every(link => link && typeof link.label === "string" && typeof link.href === "string") ||
         !productsValid ||
@@ -338,6 +337,7 @@ const TIKTOK_URL = settings.tiktokUrl;
 const FOOTER_LINKS = settings.footerLinks;
 const COPYRIGHT_TEXT = settings.copyrightText;
 const PAGE_SIZE = settings.pageSize;
+const SHOW_DISCOUNT_PERCENTAGE = settings.showDiscountPercentage !== false;
 const HERO_TITLE = settings.heroTitle;
 const HERO_SUB = settings.heroSubtitle;
 const TAGLINE = settings.tagline;
@@ -347,6 +347,7 @@ const PRODUCTS = data.products;
 
 const $ = id => document.getElementById(id);
 const ALL = "সব পণ্য", WA = `https://wa.me/${WHATSAPP_NUMBER}`;
+const WHOLESALE_MESSAGE = "ব্যবসায়িক উদ্দেশ্যে অধিক পরিমাণ পণ্য পাইকারি দামে নিতে চাচ্ছি। পাইকারি দাম চেয়ে খুচরা অর্ডার করবো না। খুচরা লাগলে নিয়মিত দামেই নিবো।\nআপনাদের সাথে ব্যবসা করার প্রসেস বলুন।";
 let cat = ALL, query = "", sortBy = "new", page = 1, pageCount = 1, pick = {}, quickAdd = {}, cart = {}, M = null;
 // কার্ট সেভ: প্রথমে localStorage, সেটা বন্ধ থাকলে window.name (ট্যাব খোলা থাকলে রিফ্রেশে থাকবে)
 function loadCart(){
@@ -385,7 +386,8 @@ $("brand").innerHTML = LOGO_URL ? `<img src="${esc(LOGO_URL)}" alt="${esc(SHOP_N
 $("hTitle").innerHTML = HERO_TITLE; $("hSub").textContent = HERO_SUB;
 $("fName").textContent = SHOP_NAME; $("fTag").textContent = TAGLINE;
 $("deliveryNote").textContent = DELIVERY_NOTE;
-$("heroWa").href = $("waFab").href = WA;
+$("heroWa").href = `${WA}?text=${encodeURIComponent(WHOLESALE_MESSAGE)}`;
+$("waFab").href = WA;
 $("footerSocials").innerHTML = [
   {label:"Facebook", url:FB_URL, icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.2v3h2.8v8z"/></svg>'},
   {label:"YouTube", url:YOUTUBE_URL, icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6z"/></svg>'},
@@ -470,9 +472,9 @@ function renderProducts(){
   $("grid").innerHTML = list.length ? pageProducts.map(p => {
     const out = p.stock === false, opt = p.options && p.options.length;
     const desc = String(p.desc || "").trim();
-    const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-    return `<article class="card">
-      <div class="im" data-o="${p.code}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${imgList(p).length > 1 ? `<span class="pc">📷 ${imgList(p).length}</span>` : ""}${out ? '<span class="tag out">স্টক শেষ</span>' : off ? `<span class="tag">${off}% ছাড়</span>` : ""}</div>
+    const off = SHOW_DISCOUNT_PERCENTAGE && p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+    return `<article class="card" data-code="${esc(p.code)}">
+      <div class="im" data-o="${p.code}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${out ? '<span class="tag out">স্টক শেষ</span>' : off ? `<span class="tag">${off}% ছাড়</span>` : ""}</div>
       <div class="info">
         <span class="code">কোড: ${esc(p.code)}</span>
         <span class="name" data-o="${p.code}">${esc(p.name)}</span>
@@ -500,7 +502,13 @@ function addCart(p, sel, qty){
 }
 $("grid").onclick = e => {
   const o = e.target.closest("[data-o]"); if(o) return openModal(o.dataset.o);
-  const b = e.target.closest("button[data-a]"); if(!b) return;
+  const b = e.target.closest("button[data-a]");
+  if(!b){
+    if(e.target.closest(".buy")) return;
+    const card = e.target.closest(".card");
+    if(card) return openModal(card.dataset.code);
+    return;
+  }
   const c = b.dataset.c, a = b.dataset.a;
   if(a === "choose"){ quickAdd[c] = true; renderProducts(); return; }
   if(a === "cancel"){ delete quickAdd[c]; renderProducts(); return; }
@@ -531,7 +539,7 @@ function drawModal(){
   const {p, sel, qty} = M, out = p.stock === false;
   const desc = String(p.desc || "").trim();
   const im = imgList(p);
-  $("modal").innerHTML = `<div class="gal"><img class="main" src="${esc(im[M.i])}" alt="${esc(p.name)}">${im.length > 1 ? `<button class="arr l" data-m="prev" aria-label="আগের ছবি">‹</button><button class="arr r" data-m="next" aria-label="পরের ছবি">›</button><div class="th">${im.map((u,i) => `<img class="${i===M.i?'on':''}" src="${esc(u)}" data-m="img" data-i="${i}" alt="ছবি ${i+1}">`).join("")}</div>` : ""}</div>
+  $("modal").innerHTML = `<div class="gal"><img class="main" src="${esc(im[M.i])}" alt="${esc(p.name)}">${im.length > 1 ? `<div class="th">${im.map((u,i) => `<img class="${i===M.i?'on':''}" src="${esc(u)}" data-m="img" data-i="${i}" alt="ছবি ${i+1}">`).join("")}</div>` : ""}</div>
   <div class="md"><button class="x" data-m="close" aria-label="বন্ধ করুন">×</button>
     <span class="code">কোড: ${esc(p.code)} • ${esc(categoriesOf(p).join(", "))}</span><h3>${esc(p.name)}</h3>
     ${(p.options||[]).map(o => `<div class="og"><b>${esc(o.l)}</b><div class="chips">${o.v.map(v => `<button class="chip ${sel[o.l]===v[0]?'on':''}" data-m="opt" data-l="${esc(o.l)}" data-v="${esc(v[0])}">${esc(v[0])}${v[1] ? ` <span class="num">(${v[1]>0?'+':'−'}${CURRENCY}${Math.abs(v[1])})</span>` : ""}</button>`).join("")}</div></div>`).join("")}
@@ -547,10 +555,7 @@ $("modal").onclick = e => {
   const m = b.dataset.m;
   if(m === "qty") return;
   if(m === "close") return closeModal();
-  const n = imgList(M.p).length;
   if(m === "img") M.i = +b.dataset.i;
-  if(m === "next") M.i = (M.i + 1) % n;
-  if(m === "prev") M.i = (M.i + n - 1) % n;
   if(m === "opt") M.sel[b.dataset.l] = b.dataset.v;
   if(m === "inc") M.qty++;
   if(m === "dec") M.qty = Math.max(1, M.qty - 1);
@@ -624,27 +629,50 @@ function shakeField(field){
   void field.offsetWidth;
   field.classList.add("shake");
 }
+const normalizePhone = value => value.replace(/[০-৯]/g, digit => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
+function focusCheckoutField(field){
+  const body = $("panelBody");
+  const fieldTop = field.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
+  body.style.paddingBottom = `${body.clientHeight}px`;
+  body.scrollTop = Math.max(0, fieldTop - 12);
+  field.focus({preventScroll:true});
+}
 ["cName","cPhone","cAddr"].forEach(id => {
+  $(id).addEventListener("blur", () => {
+    window.setTimeout(() => {
+      if(!$("cName").parentElement.contains(document.activeElement)) $("panelBody").style.paddingBottom = "";
+    }, 0);
+  });
   $(id).oninput = () => {
     $(id).classList.remove("invalid");
     if(["cName","cPhone","cAddr"].every(field => $(field).value.trim())) $("err").textContent = "";
   };
 });
-const panel = o => { $("panel").classList.toggle("open", o); $("shade").classList.toggle("open", o); };
+const panel = o => {
+  $("panel").classList.toggle("open", o);
+  $("shade").classList.toggle("open", o);
+  if(!o) $("panelBody").style.paddingBottom = "";
+};
 $("openCart").onclick = () => panel(true);
 $("closeCart").onclick = $("shade").onclick = () => panel(false);
 document.onkeydown = e => { if(e.key === "Escape"){ panel(false); closeModal(); } };
 
 // হোয়াটসঅ্যাপে অর্ডার
 $("orderBtn").onclick = () => {
-  const n = $("cName").value.trim(), ph = $("cPhone").value.trim(), ad = $("cAddr").value.trim();
-  if(!n || !ph || !ad){
+  const n = $("cName").value.trim(), phoneInput = $("cPhone").value.trim(), ph = normalizePhone(phoneInput), ad = $("cAddr").value.trim();
+  if(!n || !phoneInput || !ad){
     $("err").textContent = "নাম, মোবাইল নম্বর ও ঠিকানা দিন।";
     const missing = [["cName",n],["cPhone",ph],["cAddr",ad]].filter(([,value]) => !value).map(([id]) => $(id));
     missing.forEach(field => { field.classList.add("invalid"); shakeField(field); });
     const target = !ad ? $("cAddr") : missing[0];
-    target.focus({preventScroll:true});
-    target.scrollIntoView({behavior:"smooth",block:"center"});
+    focusCheckoutField(target);
+    return;
+  }
+  if(!/^\d{11}$/.test(ph)){
+    $("err").textContent = "মোবাইল নম্বর ১১ সংখ্যার হতে হবে।";
+    $("cPhone").classList.add("invalid");
+    shakeField($("cPhone"));
+    focusCheckoutField($("cPhone"));
     return;
   }
   $("err").textContent = "";
