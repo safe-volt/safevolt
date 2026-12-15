@@ -221,7 +221,7 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
     <div class="ht">
       <h1 id="hTitle"></h1>
       <p id="hSub"></p>
-      <div class="hb"><button class="btn b1" id="shopLink" type="button">পণ্য দেখুন</button><a class="btn b2" id="heroWa" target="_blank" rel="noopener">হোয়াটসঅ্যাপে কথা বলুন</a></div>
+      <div class="hb"><button class="btn b1" id="shopLink" type="button">পণ্য দেখুন</button><a class="btn b2" id="heroWa" target="_blank" rel="noopener">পাইকারি নিতে চাই</a></div>
     </div>
     <svg class="bolt" viewBox="0 0 200 200" aria-hidden="true">
       <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bd91a"/><stop offset="1" stop-color="#2d7d09"/></linearGradient></defs>
@@ -276,7 +276,7 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
 <div class="mw" id="mw"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 <div class="exit-confirm" id="exitConfirm" role="alertdialog" aria-labelledby="exitPromptText" hidden>
-  <p id="exitPromptText">আপনি কি ওয়েবসাইট থেকে বের হবেন?</p>
+  <p id="exitPromptText">ওয়েবসাইট থেকে বের হবেন?</p>
   <div class="exit-actions">
     <button class="exit-yes" id="exitYes" type="button">হ্যাঁ, বের হব</button>
     <button class="exit-no" id="exitNo" type="button">না, থাকুন</button>
@@ -319,7 +319,7 @@ async function initializeStorefront() {
     const warning = document.createElement("div");
     warning.className = "data-load-error";
     warning.setAttribute("role", "alert");
-    warning.textContent = "পণ্যের তথ্য লোড করা যায়নি। admin-data.json ফাইলটি index.html-এর পাশে আছে কি না এবং JSON সঠিক কি না দেখুন। GitHub Pages বা Live Server দিয়ে সাইট খুলুন; সরাসরি file:// থেকে JSON লোড হবে না।";
+    warning.textContent = "দুঃখিত, ডেটা লোড করা যায়নি। এডমিনকে জানান: 01581834535";
     document.body.prepend(warning);
     return;
   }
@@ -478,7 +478,7 @@ function renderProducts(){
           <div class="qty"><button data-a="dec" data-c="${p.code}" aria-label="কমান">−</button><input class="num" type="number" min="1" step="1" inputmode="numeric" aria-label="পরিমাণ" data-a="qty" data-c="${p.code}" id="pq-${p.code}" value="${pick[p.code]||1}"><button data-a="inc" data-c="${p.code}" aria-label="বাড়ান">+</button></div>
           <button class="add" data-a="add" data-c="${p.code}">যোগ করুন</button><button class="cancel" data-a="cancel" data-c="${p.code}" aria-label="বাতিল">×</button>` : `<button class="add" data-a="choose" data-c="${p.code}">কার্টে যোগ করুন</button>`}</div>
       </div></article>`;
-  }).join("") : `<div class="empty">কোনো পণ্য পাওয়া যায়নি। অন্য কোড বা নাম দিয়ে খুঁজুন।</div>`;
+  }).join("") : `<div class="empty">কোনো পণ্য পাওয়া যায়নি। সঠিক কোড বা নাম দিয়ে খুঁজুন।</div>`;
   $("pagination").innerHTML = pageCount > 1 ? `
     <button type="button" data-page="prev" ${page===1?"disabled":""}>‹ আগের</button>
     <span class="page-info">পৃষ্ঠা ${page} / ${pageCount}</span>
@@ -649,7 +649,7 @@ $("orderBtn").onclick = () => {
     const it = cart[k], p = byCode(it.code); total += it.price * it.qty;
     return `${i+1}. কোড: ${p.code} | ${p.name}${it.opt ? " | " + it.opt : ""} | পরিমাণ: ${it.qty} | ${CURRENCY}${it.price * it.qty}`;
   });
-  const msg = `আসসালামু আলাইকুম, ${SHOP_NAME} থেকে আমি অর্ডার করতে চাই:\n\n${lines.join("\n")}\n\nমোট: ${CURRENCY}${total}\n${DELIVERY_NOTE}\n\nনাম: ${n}\nমোবাইল: ${ph}\nঠিকানা: ${ad}`;
+  const msg = `আসসালামু আলাইকুম, ${SHOP_NAME} থেকে নিচের পণ্যগুলো নিতে চাই:\n\n${lines.join("\n")}\n\nমোট: ${CURRENCY}${total}\n${DELIVERY_NOTE}\n\nনাম: ${n}\nমোবাইল: ${ph}\nঠিকানা: ${ad}`;
   window.open(`${WA}?text=${encodeURIComponent(msg)}`, "_blank");
 };
 
