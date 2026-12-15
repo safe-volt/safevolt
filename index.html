@@ -165,6 +165,13 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
 .topfab svg{width:20px;height:20px;fill:currentColor}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;z-index:70;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.exit-confirm{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;width:min(340px,calc(100vw - 28px));padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.24);animation:pop .18s ease-out}
+.exit-confirm[hidden]{display:none}
+.exit-confirm p{font-weight:600;margin-bottom:12px}
+.exit-actions{display:flex;gap:8px}
+.exit-actions button{border:0;border-radius:9px;padding:8px 14px;color:#fff;font-weight:600}
+.exit-yes{background:#d9480f}
+.exit-no{background:#2d7d09}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .shake{animation:shake .38s ease}
 @media(max-width:640px){
@@ -214,7 +221,7 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
     <div class="ht">
       <h1 id="hTitle"></h1>
       <p id="hSub"></p>
-      <div class="hb"><a class="btn b1" href="#shop">পণ্য দেখুন</a><a class="btn b2" id="heroWa" target="_blank" rel="noopener">হোয়াটসঅ্যাপে কথা বলুন</a></div>
+      <div class="hb"><button class="btn b1" id="shopLink" type="button">পণ্য দেখুন</button><a class="btn b2" id="heroWa" target="_blank" rel="noopener">হোয়াটসঅ্যাপে কথা বলুন</a></div>
     </div>
     <svg class="bolt" viewBox="0 0 200 200" aria-hidden="true">
       <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bd91a"/><stop offset="1" stop-color="#2d7d09"/></linearGradient></defs>
@@ -268,6 +275,13 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
 </aside>
 <div class="mw" id="mw"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
+<div class="exit-confirm" id="exitConfirm" role="alertdialog" aria-labelledby="exitPromptText" hidden>
+  <p id="exitPromptText">আপনি কি ওয়েবসাইট থেকে বের হবেন?</p>
+  <div class="exit-actions">
+    <button class="exit-yes" id="exitYes" type="button">হ্যাঁ, বের হব</button>
+    <button class="exit-no" id="exitNo" type="button">না, থাকুন</button>
+  </div>
+</div>
 
 <script>
 async function initializeStorefront() {
@@ -366,6 +380,7 @@ $("brand").innerHTML = LOGO_URL ? `<img src="${esc(LOGO_URL)}" alt="${esc(SHOP_N
 $("hTitle").innerHTML = HERO_TITLE; $("hSub").textContent = HERO_SUB;
 $("fName").textContent = SHOP_NAME; $("fTag").textContent = TAGLINE;
 $("deliveryNote").textContent = DELIVERY_NOTE;
+$("shopLink").onclick = () => $("shop").scrollIntoView({behavior:"smooth",block:"start"});
 $("heroWa").href = $("waFab").href = WA;
 $("footerSocials").innerHTML = [
   {label:"Facebook", url:FB_URL, icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.2v3h2.8v8z"/></svg>'},
@@ -413,6 +428,29 @@ $("pagination").onchange = e => {
 $("pagination").onkeydown = e => {
   if(e.key === "Enter" && e.target.id === "pageJump"){ e.preventDefault(); navigatePage(Number(e.target.value)); }
 };
+
+function setupExitConfirmation(){
+  const guardState = {safeVoltExitGuard:true};
+  let promptOpen = false, exitApproved = false;
+  const prompt = $("exitConfirm");
+  const hidePrompt = () => { prompt.hidden = true; promptOpen = false; };
+  $("exitNo").onclick = hidePrompt;
+  $("exitYes").onclick = () => {
+    exitApproved = true;
+    hidePrompt();
+    history.go(-2);
+  };
+  if(!history.state || history.state.safeVoltExitGuard !== true) history.pushState(guardState, "", location.href);
+  window.addEventListener("popstate", event => {
+    if(exitApproved){ history.back(); return; }
+    if(event.state && event.state.safeVoltExitGuard) return;
+    history.pushState(guardState, "", location.href);
+    if(promptOpen) return;
+    prompt.hidden = false;
+    promptOpen = true;
+    $("exitNo").focus({preventScroll:true});
+  });
+}
 
 // পণ্য
 function renderProducts(){
@@ -615,7 +653,7 @@ $("orderBtn").onclick = () => {
   window.open(`${WA}?text=${encodeURIComponent(msg)}`, "_blank");
 };
 
-renderCats(); renderProducts(); renderCart();
+renderCats(); renderProducts(); renderCart(); setupExitConfirmation();
 }
 initializeStorefront();
 </script>
