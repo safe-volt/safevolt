@@ -12,6 +12,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.data-load-error{position:fixed;inset:12px 12px auto;z-index:1000;padding:14px 18px;border:1px solid #d9480f;border-radius:12px;background:#fff2eb;color:#8f2d08;box-shadow:0 6px 24px #0002}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--g2);outline-offset:2px}
@@ -52,7 +53,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* টুলবার ও পণ্য */
-main{max-width:1180px;margin:auto;padding:18px 14px 50px}
+main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .bar h2{font-size:1.2rem}.bar small{color:var(--mute);font-weight:400;font-size:.9rem}
 .sort{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px}
@@ -67,7 +68,8 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px}
 .info{padding:12px;display:flex;flex-direction:column;gap:3px;flex:1}
 .code{font-size:.8rem;color:var(--mute)}
 .name{font-weight:600;cursor:pointer}
-.desc{font-size:.88rem;color:var(--mute);flex:1}
+.desc{font-size:.88rem;color:var(--mute)}
+.card .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
 .price{font-weight:700;color:var(--gd);font-size:1.3rem}
 .price s{color:#999;font-size:.95rem;font-weight:600;margin-left:6px}
 .price small{font-family:'Hind Siliguri';font-size:.8rem;color:var(--mute);font-weight:400}
@@ -75,28 +77,44 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px}
 .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 .qty button{width:32px;height:36px;border:0;background:none;font-size:1.2rem}
 .qty span{min-width:24px;text-align:center;font-weight:700}
+.qty input{width:42px;height:36px;padding:0;border:0;background:transparent;text-align:center;font-weight:700}
 .add{flex:1;border:0;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border-radius:10px;font-weight:600;padding:8px}
 .add:hover{filter:brightness(1.08)}
 .add:disabled{background:#bbb;cursor:not-allowed}
+.cancel{border:0;background:none;color:var(--mute);font-size:1.35rem;padding:0 6px}
 .empty{text-align:center;color:var(--mute);padding:50px 10px;grid-column:1/-1}
+.pagination{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px auto 0}
+.pagination.show{display:flex}
+.pagination button,.page-jump input{border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:6px 11px}
+.pagination button{font-weight:600}
+.pagination button:hover:not(:disabled){border-color:var(--g);color:var(--gd)}
+.pagination button:disabled{opacity:.45;cursor:not-allowed}
+.page-info{font-weight:600}
+.page-jump{display:flex;align-items:center;gap:5px;font-size:.9rem}
+.page-jump input{width:58px;text-align:center;padding:6px 4px}
 
 /* প্যানেল ও মডাল */
 .shade{position:fixed;inset:0;background:rgba(20,30,20,.5);z-index:40;display:none}
 .shade.open{display:block}
-.panel{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:50;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:50;display:flex;flex-direction:column;overflow:hidden;transform:translateX(100%);transition:transform .25s}
 .panel.open{transform:none}
-.ph{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1.1rem}
+.ph{flex:none;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1.1rem;background:#fff}
 .x{border:0;background:none;font-size:1.7rem;line-height:1}
-.items{flex:1;overflow-y:auto;padding:6px 16px}
+.panelBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.items{flex:none;overflow:visible;padding:6px 16px}
 .item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .item img{width:56px;height:56px;border-radius:10px;object-fit:cover}
 .item .t{flex:1;min-width:0;font-size:.92rem}
 .item .t b{display:block}.item .t small{color:var(--mute);display:block}
 .del{border:0;background:none;color:var(--red);font-size:1.15rem}
-.pf{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:8px;background:var(--bg)}
+.pf{flex:none;padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:8px;background:var(--bg)}
 .pf input,.pf textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;background:#fff}
+.pf .invalid{border-color:var(--red)}
 .err{color:var(--red);font-size:.85rem;min-height:1em}
+.checkoutBar{flex:none;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line);display:grid;gap:8px;box-shadow:0 -4px 14px rgba(20,30,20,.06)}
 .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem}
+.totalAmount{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.total small{font-size:.82rem;color:var(--mute);font-weight:500;white-space:nowrap}
 .order{border:0;background:var(--wa);color:#073b1d;font-weight:700;border-radius:12px;padding:12px;font-size:1.05rem}
 .order:disabled{opacity:.5;cursor:not-allowed}
 .mw{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(20,30,20,.55)}
@@ -114,6 +132,7 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px}
 .md{padding:20px;display:flex;flex-direction:column;gap:8px}
 .md .x{position:absolute;top:8px;right:12px;background:#fff;border-radius:50%;width:34px;height:34px}
 .md h3{font-size:1.3rem}
+.md .buy{position:sticky;bottom:0;z-index:2;margin-top:auto;padding:10px 0;background:#fff;border-top:1px solid var(--line)}
 .og b{display:block;font-size:.9rem;margin-bottom:4px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:3px 14px;font-size:.92rem}
@@ -121,16 +140,52 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px}
 .ask{color:var(--gd);font-size:.9rem;text-align:center}
 
 /* ফুটার, ভাসমান বাটন, টোস্ট */
-footer{background:var(--ink);color:#cfd8d1;padding:26px 14px 90px}
-.fi{max-width:1180px;margin:auto;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
-.fi b{color:#fff;font-size:1.1rem}.fi a{color:var(--g2);text-decoration:none;margin-right:14px}
+footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
+.fi{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:center}
+.fi b{color:#fff;font-size:1.05rem}
+.footer-socials{display:flex;gap:8px;justify-self:end}
+.social-icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#39413d;color:#fff;transition:background .15s,transform .15s}
+.social-icon svg{width:16px;height:16px;fill:currentColor}
+.social-icon[href]:hover{background:var(--gd);transform:translateY(-2px)}
+.social-icon.inactive{color:#94a096;cursor:default}
+.footer-links{max-width:100%;margin:0 auto;display:flex;justify-content:center;flex-wrap:wrap;gap:5px 14px;grid-column:2;grid-row:1}
+.footer-links a,.footer-placeholder{font-size:.83rem;color:var(--g2);text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+.footer-placeholder{color:#9eaaa1}
+.copyright{max-width:1180px;margin:9px auto 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.14);text-align:center;font-size:.78rem;color:#cfd8d1}
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--wa);animation:ping 2s infinite}
 @keyframes ping{to{transform:scale(1.5);opacity:0}}
 .fab svg{width:32px;height:32px;fill:#fff}
+.topfab{position:fixed;right:24px;bottom:84px;z-index:29;width:42px;height:42px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(35,40,38,.68);color:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.topfab.show{opacity:.78;visibility:visible;transform:none}
+.topfab:hover{opacity:1}
+.topfab svg{width:20px;height:20px;fill:currentColor}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;z-index:70;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.desc{display:none}.bolt{display:none}.modal{grid-template-columns:1fr}.gal .main{min-height:0;aspect-ratio:16/10;flex:none}.cartbtn .lbl{display:none}.brand img{height:40px}.mw{align-items:flex-end;padding:0}.modal{border-radius:20px 20px 0 0}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.shake{animation:shake .38s ease}
+@media(max-width:640px){
+  .top{flex-wrap:nowrap;gap:8px}
+  .brand{flex:none}
+  .brand span{display:none}
+  .sw{flex:1;min-width:0}
+  .sw input{height:42px;padding-right:12px}
+  .cartbtn{flex:none;min-height:42px;padding:9px 10px}
+  .qty button{width:28px}
+  .qty input{width:36px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}.bolt{display:none}.modal{grid-template-columns:1fr}.gal .main{min-height:0;aspect-ratio:1/1;object-fit:contain;flex:none}.cartbtn .lbl{display:none}.brand img{height:40px}.mw{align-items:flex-end;padding:0}.modal{border-radius:20px 20px 0 0}
+  footer{padding-bottom:64px}
+  .fi{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .fi>div:first-child{grid-column:1;grid-row:1}
+  .footer-links{grid-column:1/-1;grid-row:2;gap:4px 12px}
+  .footer-socials{grid-column:2;grid-row:1}
+  .copyright{margin-top:7px;padding-top:6px}
+  .pagination{gap:6px}
+  .pagination button{padding:6px 8px}
+  .topfab{right:22px;bottom:82px}
+}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -170,27 +225,35 @@ footer{background:var(--ink);color:#cfd8d1;padding:26px 14px 90px}
     </select>
   </div>
   <div class="grid" id="grid"></div>
+  <nav class="pagination" id="pagination" aria-label="পণ্য পৃষ্ঠা"></nav>
 </main>
 
 <footer>
   <div class="fi">
     <div><b id="fName"></b><br><span id="fTag"></span></div>
-    <div><a id="fFb" target="_blank" rel="noopener">ফেসবুক পেজ</a><a id="fWa" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a></div>
+    <nav class="footer-links" id="footerLinks" aria-label="নীতি ও তথ্য"></nav>
+    <div class="footer-socials" id="footerSocials" aria-label="সামাজিক যোগাযোগমাধ্যম"></div>
   </div>
+  <div class="copyright" id="copyright"></div>
 </footer>
 
 <a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপে মেসেজ করুন"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3.200 29l7.100-1.900c1.900 1 4 1.6 6.2 1.6 6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3zm0 22.900c-2 0-3.900-.6-5.500-1.600l-.4-.2-4.200 1.100 1.100-4.100-.3-.4a10.300 10.300 0 0 1-1.600-5.500C5.100 9.500 10 4.800 16 4.800s10.900 4.700 10.900 10.700S22 25.900 16 25.900zm6-7.800c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100 2.100 3.300 5.200 4.600c1.900.8 2.700.9 3.600.8.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
+<button class="topfab" id="topBtn" type="button" aria-label="পাতার উপরে যান" title="উপরে যান"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 11h5v10h6V11h5z"/></svg></button>
 
 <div class="shade" id="shade"></div>
 <aside class="panel" id="panel" aria-label="কার্ট">
   <div class="ph"><span>আপনার কার্ট</span><button class="x" id="closeCart" aria-label="বন্ধ করুন">×</button></div>
-  <div class="items" id="items"></div>
-  <div class="pf">
-    <input id="cName" placeholder="আপনার নাম *" autocomplete="name">
-    <input id="cPhone" type="tel" placeholder="মোবাইল নম্বর *" autocomplete="tel">
-    <textarea id="cAddr" rows="2" placeholder="ঠিকানা *" autocomplete="street-address"></textarea>
-    <div class="err" id="err"></div>
-    <div class="total"><span>মোট</span><span class="num" id="total"></span></div>
+  <div class="panelBody" id="panelBody">
+    <div class="items" id="items"></div>
+    <div class="pf">
+      <input id="cName" placeholder="আপনার নাম *" autocomplete="name">
+      <input id="cPhone" type="tel" placeholder="মোবাইল নম্বর *" autocomplete="tel">
+      <textarea id="cAddr" rows="2" placeholder="ঠিকানা *" autocomplete="street-address"></textarea>
+      <div class="err" id="err"></div>
+    </div>
+  </div>
+  <div class="checkoutBar">
+    <div class="total"><span>মোট</span><span class="totalAmount"><span class="num" id="total"></span><small id="deliveryNote"></small></span></div>
     <button class="order" id="orderBtn">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
   </div>
 </aside>
@@ -198,92 +261,66 @@ footer{background:var(--ink);color:#cfd8d1;padding:26px 14px 90px}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============================================================
-   ★ আপনার তথ্য এখানে সেট করুন — শুধু এই অংশটুকু বদলালেই হবে ★
-   ============================================================ */
+async function initializeStorefront() {
+  let data;
+  try {
+    const response = await fetch(new URL("./admin-data.json", window.location.href), {cache:"no-cache"});
+    if (!response.ok) throw new Error(`admin-data.json returned ${response.status}`);
+    data = await response.json();
+    const settings = data && data.settings;
+    const settingStrings = ["shopName","logoUrl","whatsappNumber","facebookUrl","youtubeUrl","tiktokUrl","copyrightText","heroTitle","heroSubtitle","tagline","currency","deliveryNote"];
+    if (!settings || typeof settings !== "object" || settingStrings.some(key => typeof settings[key] !== "string")) {
+      throw new Error("admin-data.json is missing required settings");
+    }
+    const validProduct = p => p && typeof p.code === "string" && p.code.trim() &&
+      typeof p.name === "string" && p.name.trim() &&
+      (typeof p.cat === "string" || Array.isArray(p.cat)) &&
+      Number.isFinite(p.price) && p.price >= 0 && typeof p.date === "string" &&
+      (p.old === undefined || Number.isFinite(p.old) && p.old >= 0) &&
+      (p.img === undefined || typeof p.img === "string") &&
+      (p.imgs === undefined || Array.isArray(p.imgs) && p.imgs.every(img => typeof img === "string")) &&
+      (p.stock === undefined || typeof p.stock === "boolean") &&
+      (p.options === undefined || Array.isArray(p.options) && p.options.every(option =>
+        option && typeof option.l === "string" && Array.isArray(option.v) && option.v.length > 0 &&
+        option.v.every(value => Array.isArray(value) && typeof value[0] === "string" && Number.isFinite(value[1]))));
+    const productsValid = Array.isArray(data.products) && data.products.every(validProduct);
+    if (!Number.isSafeInteger(settings.pageSize) || settings.pageSize < 1 ||
+        !Array.isArray(settings.footerLinks) ||
+        !settings.footerLinks.every(link => link && typeof link.label === "string" && typeof link.href === "string") ||
+        !productsValid ||
+        new Set(data.products.map(p => p.code)).size !== data.products.length) {
+      throw new Error("admin-data.json has an invalid page size, footer link, or product");
+    }
+  } catch (error) {
+    console.error("Could not load admin-data.json", error);
+    const warning = document.createElement("div");
+    warning.className = "data-load-error";
+    warning.setAttribute("role", "alert");
+    warning.textContent = "পণ্যের তথ্য লোড করা যায়নি। admin-data.json ফাইলটি index.html-এর পাশে আছে কি না এবং JSON সঠিক কি না দেখুন। GitHub Pages বা Live Server দিয়ে সাইট খুলুন; সরাসরি file:// থেকে JSON লোড হবে না।";
+    document.body.prepend(warning);
+    return;
+  }
 
-// ১) ওয়েবসাইটের নাম (ট্যাব, ফুটার ও হোয়াটসঅ্যাপ মেসেজে দেখাবে)
-const SHOP_NAME = "Safe Volt";
+const settings = data.settings;
+const SHOP_NAME = settings.shopName;
+const LOGO_URL = settings.logoUrl;
+const WHATSAPP_NUMBER = settings.whatsappNumber;
+const FB_URL = settings.facebookUrl;
+const YOUTUBE_URL = settings.youtubeUrl;
+const TIKTOK_URL = settings.tiktokUrl;
+const FOOTER_LINKS = settings.footerLinks;
+const COPYRIGHT_TEXT = settings.copyrightText;
+const PAGE_SIZE = settings.pageSize;
+const HERO_TITLE = settings.heroTitle;
+const HERO_SUB = settings.heroSubtitle;
+const TAGLINE = settings.tagline;
+const CURRENCY = settings.currency;
+const DELIVERY_NOTE = settings.deliveryNote;
+const PRODUCTS = data.products;
 
-// ২) লোগো — logo.png ফাইলটি index.html এর পাশের ফোল্ডারেই রাখুন।
-//    লোগো বদলাতে চাইলে একই নামে নতুন ছবি দিন, অথবা এখানে অন্য ফাইলের নাম/লিংক লিখুন।
-//    (ট্যাবের ছোট আইকন: favicon.png ফাইল)
-const LOGO_URL = "logo.png";
-
-// ৩) হোয়াটসঅ্যাপ নম্বর — দেশের কোড সহ, + ও স্পেস ছাড়া
-const WHATSAPP_NUMBER = "8801581834535";
-
-// ৪) ফেসবুক পেজের লিংক
-const FB_URL = "https://www.facebook.com/profile.php?id=61592605972720&mibextid=ZbWKwL";
-
-// ৫) হিরো (উপরের বড় অংশ) ও ফুটারের লেখা
-const HERO_TITLE = "নিরাপদ বিদ্যুৎ, <em>নির্ভরযোগ্য</em> সেবা";
-const HERO_SUB = "কোড বা নাম দিয়ে পণ্য খুঁজুন, পছন্দমতো অপশন বেছে নিন, তারপর এক ক্লিকে হোয়াটসঅ্যাপে অর্ডার পাঠান।";
-const TAGLINE = "Reliability You Need";
-
-// ৬) টাকার চিহ্ন
-const CURRENCY = "৳";
-
-// ৭) পণ্যের তালিকা
-//  code: পণ্যের কোড | name: নাম | cat: ক্যাটালগ | price: দাম | old: আগের দাম (ঐচ্ছিক, দিলে ছাড়ের ব্যাজ আসবে)
-//  date: যোগ করার তারিখ (সর্বশেষ সর্টিংয়ের জন্য, বছর-মাস-দিন) | desc: হালকা বিবরণ
-//  imgs: একাধিক ছবি, যেমন imgs:["p1-a.jpg","p1-b.jpg","p1-c.jpg"] (ফাইলের নাম বা লিংক; প্রথমটা মূল ছবি)
-//  img: শুধু একটা ছবি থাকলে এটা দিন | দুটোই খালি রাখলে সাময়িক ছবি | icon: সাময়িক ছবির ইমোজি
-//  stock: false দিলে "স্টক শেষ" দেখাবে (ঐচ্ছিক)
-//  options: (ঐচ্ছিক) যেমন আকার/রং। প্রতিটি মানের p = দামের পার্থক্য (বেশি হলে +, কম হলে -, একই হলে 0)
-//           ফরম্যাট: {l:"অপশনের নাম", v:[ ["মান", দামের পার্থক্য], ["মান", দামের পার্থক্য] ]}
-const PRODUCTS = [
-    {code:"0001", name:"SunPower 2600 mAh ", cat:"Battery", price:145, old:160, date:"2026-12-10", icon:"💡", desc:" SunPower inr 2600mah. Real capacity. IR 19-20", imgs:["sunpower.jpg","",""]},
-
-       {code:"0002", name:"HYLN 2000 mAh", cat:"battery", price:100, old:110, date:"2026-12-10", icon:"💡", desc:"HYLN 2000mah. real capasity. IR around 20", imgs:["2000mah.jpg","",""]},
-
-       {code:"0003", name:"Cob light", cat:"Light", price:20, date:"2026-12-10", icon:"💡", desc:" 4V 30 led in a single COB", imgs:["cob30.jpg","",""]},
-       {code:"0004 ", name:" TP 4056", cat:"Modules", price: 20  , date:"2026-12-10", icon:"💡", desc:"  Type-C charging. High cut, Low cut  ", imgs:["tp4056.jpg","",""]},
-
-  {code:"0005 ", name:" IP 2312 ", cat:"Modules", price:  70  , date:"2026-12-10", icon:"💡", desc:"  Fast charging. Type C. High cut  ", imgs:["tp2312.jpg","",""]},
-
-  {code:"0006 ", name:" DC metal port ", cat:"Others", price: 35   , date:"2026-12-10", icon:"💡", desc:" High quality, High Ampire Pass   ", imgs:["dcmetal.jpg","",""]},
-
-  {code:"0007 ", name:" DC metal port ", cat:"Others", price: 17 , date:"2026-12-10", icon:"💡", desc:" Elegant   ", imgs:["dcmetalblack.jpg","",""]},
-
-  {code:"0008", name:" DC female port", cat:"Others", price: 10  , date:"2026-12-10", icon:"💡", desc:"    ", imgs:["dcfemale.jpg ","",""]},
-
-  {code:"0009", name:" Cob driver ", cat:"  light", price:  60   , date:"2026-12-10", icon:"💡", desc:"  type c, 5v output, charge indecator, high cut, low cut, swich controlling ", imgs:["cobdriver.jpg","",""]},
-
-  {code:"0010", name:" CobLED ", cat:" Light ", price:  35, date:"2026-12-10", icon:"💡", desc:"  50 LED in 10 cobs, Red light, Better lighting  ", imgs:["cob50.jpg","",""]},
-
-  {code:"0011 ", name:"Battery indecator ", cat:"modules", price: 70   , date:"2026-12-10", icon:"💡", desc:"  1s to 8s level indecator  ", imgs:["1s-8s.jpg","",""]},
-
- 
-  {code:"L001", name:"এলইডি বাল্ব", cat:"লাইট", price:120, old:150, date:"2026-12-10", icon:"💡", desc:"কম বিদ্যুৎ খরচে উজ্জ্বল আলো।", imgs:["https://i.postimg.cc/3JYKYhvb/file-00000000dd4c8211aaec95a09031c64e.png","",""],
-   options:[{l:"ওয়াট", v:[["৯ ওয়াট",-20],["১২ ওয়াট",0],["১৮ ওয়াট",60]]},{l:"আলো", v:[["ওয়ার্ম হোয়াইট",0],["ডে-লাইট",0]]}]},
-  
-  {code:"L002", name:"এলইডি প্যানেল লাইট", cat:"লাইট", price:480, date:"2026-12-05", icon:"🔆", desc:"সিলিংয়ের জন্য স্লিম ও আধুনিক ডিজাইন।", img:"https://i.postimg.cc/VsT68pRs/1200w.webp",
-   options:[{l:"আকার", v:[["৬ ইঞ্চি",0],["১২ ইঞ্চি",350]]}]},
-  
-  {code:"S001", name:"মডুলার সুইচ বোর্ড", cat:"সুইচ ও সকেট", price:260, date:"2026-11-28", icon:"🔌", desc:"মজবুত বডি, মসৃণ সুইচ।", img:"",
-   options:[{l:"গ্যাং", v:[["১ গ্যাং",0],["২ গ্যাং",40],["৪ গ্যাং",120]]}]},
-  
-  {code:"S002", name:"৩-পিন সকেট ১৬A", cat:"সুইচ ও সকেট", price:180, date:"2026-11-20", icon:"🔌", desc:"ভারী লোডের জন্য নিরাপদ সকেট।", img:""},
-  
-  {code:"W001", name:"কপার ওয়্যার", cat:"তার ও ক্যাবল", price:2400, date:"2026-12-12", icon:"🧵", desc:"খাঁটি কপার, পিভিসি ইনসুলেশন।", imgs:["",""],
-   options:[{l:"রং", v:[["লাল",0],["কালো",0],["নীল",0]]},{l:"দৈর্ঘ্য", v:[["৪৫ মিটার",-1150],["৯০ মিটার",0]]}]},
-  
-  {code:"W002", name:"এক্সটেনশন বোর্ড", cat:"তার ও ক্যাবল", price:650, old:750, date:"2026-12-01", icon:"🔋", desc:"ওভারলোড সুরক্ষা সহ মাল্টি সকেট।", img:"",
-   options:[{l:"তারের দৈর্ঘ্য", v:[["৩ মিটার",0],["৫ মিটার",120]]}]},
-  
-  {code:"M001", name:"এমসিবি সার্কিট ব্রেকার", cat:"সুরক্ষা সামগ্রী", price:420, date:"2026-12-08", icon:"🛡️", desc:"শর্ট সার্কিট ও ওভারলোড থেকে সুরক্ষা।", img:"",
-   options:[{l:"ক্ষমতা", v:[["১০A",0],["১৬A",0],["২০A",30],["৩২A",80]]}]},
-  
-  {code:"M002", name:"সার্জ প্রটেক্টর", cat:"সুরক্ষা সামগ্রী", price:900, date:"2026-10-30", icon:"⚡", desc:"ভোল্টেজ স্পাইক থেকে যন্ত্র রক্ষা করে।", img:"$_12.jpeg", stock:false}
-];
-
-/* ============================================================
-   এর নিচের কোড সাধারণত বদলানোর দরকার নেই
-   ============================================================ */
 const $ = id => document.getElementById(id);
 const ALL = "সব পণ্য", WA = `https://wa.me/${WHATSAPP_NUMBER}`;
-let cat = ALL, query = "", sortBy = "new", pick = {}, cart = {}, M = null;
+let cat = ALL, query = "", sortBy = "new", page = 1, pageCount = 1, pick = {}, quickAdd = {}, cart = {}, M = null;
 // কার্ট সেভ: প্রথমে localStorage, সেটা বন্ধ থাকলে window.name (ট্যাব খোলা থাকলে রিফ্রেশে থাকবে)
 function loadCart(){
   try { const v = localStorage.getItem("svcart"); if(v) return JSON.parse(v); } catch(e) {}
@@ -298,6 +335,11 @@ const save = () => {
 };
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const byCode = c => PRODUCTS.find(p => p.code === c);
+const categoriesOf = p => [...new Set((Array.isArray(p.cat) ? p.cat : [p.cat]).map(c => String(c || "").trim()).filter(Boolean))];
+const parseQty = value => {
+  const qty = Number(value);
+  return Number.isSafeInteger(qty) && qty >= 1 ? qty : null;
+};
 
 function ph(p,i=0){
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f2fae6'/><stop offset='1' stop-color='#${['cfe9a8','b9e07f','dff0c4','c6e8e1'][i%4]}'/></linearGradient></defs><rect width='400' height='300' fill='url(#g)'/><text x='200' y='175' font-size='110' text-anchor='middle'>${p.icon||"📦"}</text><text x='200' y='270' font-size='24' text-anchor='middle' fill='#2d7d09' font-family='sans-serif' font-weight='700'>${p.code}${i?' · ছবি '+(i+1):''}</text></svg>`;
@@ -314,38 +356,89 @@ document.title = SHOP_NAME + " | " + TAGLINE;
 $("brand").innerHTML = LOGO_URL ? `<img src="${esc(LOGO_URL)}" alt="${esc(SHOP_NAME)}">` : `<div class="mark">⚡</div><span>${esc(SHOP_NAME)}</span>`;
 $("hTitle").innerHTML = HERO_TITLE; $("hSub").textContent = HERO_SUB;
 $("fName").textContent = SHOP_NAME; $("fTag").textContent = TAGLINE;
-$("heroWa").href = $("waFab").href = $("fWa").href = WA; $("fFb").href = FB_URL;
+$("deliveryNote").textContent = DELIVERY_NOTE;
+$("heroWa").href = $("waFab").href = WA;
+$("footerSocials").innerHTML = [
+  {label:"Facebook", url:FB_URL, icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.2v3h2.8v8z"/></svg>'},
+  {label:"YouTube", url:YOUTUBE_URL, icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6z"/></svg>'},
+  {label:"TikTok", url:TIKTOK_URL, icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.2a5.6 5.6 0 0 1-3.5-3.5 6 6 0 0 1-.2-1.4h-3.7v14.4a3.1 3.1 0 1 1-2.2-3V9a7 7 0 1 0 5.9 6.9V8.6a9.2 9.2 0 0 0 5.4 1.7V6.6a5.6 5.6 0 0 1-1.7-.4Z"/></svg>'},
+  {label:"WhatsApp", url:WA, icon:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3.2 29l7.1-1.9c1.9 1 4 1.6 6.2 1.6 6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3zm0 22.9c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.1 9.5 10 4.8 16 4.8s10.9 4.7 10.9 10.7S22 25.9 16 25.9zm6-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-4.2-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.3 5.2 4.6c1.9.8 2.7.9 3.6.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>'}
+].map(s => s.url
+  ? `<a class="social-icon" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.label)}">${s.icon}</a>`
+  : `<span class="social-icon inactive" role="img" aria-label="${esc(s.label)} link not set" title="লিংক পরে যোগ করুন">${s.icon}</span>`
+).join("");
+$("footerLinks").innerHTML = FOOTER_LINKS.map(link => link.href
+  ? `<a href="${esc(link.href)}">${esc(link.label)}</a>`
+  : `<span class="footer-placeholder" title="লিংক পরে যোগ করুন">${esc(link.label)}</span>`
+).join("");
+$("copyright").textContent = COPYRIGHT_TEXT;
+const updateTopButton = () => $("topBtn").classList.toggle("show", window.scrollY > 300);
+window.addEventListener("scroll", updateTopButton, {passive:true});
+$("topBtn").onclick = () => window.scrollTo({top:0,behavior:"smooth"});
+updateTopButton();
 
 // ক্যাটালগ
 function renderCats(){
-  $("cats").innerHTML = [ALL, ...new Set(PRODUCTS.map(p => p.cat))].map(c => `<button class="cat ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("cats").innerHTML = [ALL, ...new Set(PRODUCTS.flatMap(categoriesOf))].map(c => `<button class="cat ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 }
-$("cats").onclick = e => { const b = e.target.closest(".cat"); if(!b) return; cat = b.dataset.c; $("q").value = query = ""; renderCats(); renderProducts(); };
-$("q").oninput = e => { query = e.target.value.trim().toLowerCase(); renderProducts(); };
-$("sort").onchange = e => { sortBy = e.target.value; renderProducts(); };
+$("cats").onclick = e => { const b = e.target.closest(".cat"); if(!b) return; cat = b.dataset.c; page = 1; $("q").value = query = ""; renderCats(); renderProducts(); };
+$("q").oninput = e => { query = e.target.value.trim().toLowerCase(); page = 1; renderProducts(); };
+$("sort").onchange = e => { sortBy = e.target.value; page = 1; renderProducts(); };
+function navigatePage(next){
+  if(!Number.isInteger(next) || next < 1 || next > pageCount){
+    toast(`১ থেকে ${pageCount} এর মধ্যে পৃষ্ঠা নম্বর দিন।`);
+    const input = $("pageJump"); if(input) input.value = page;
+    return;
+  }
+  page = next; renderProducts(); $("shop").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("pagination").onclick = e => {
+  const b = e.target.closest("button[data-page]"); if(!b) return;
+  if(b.dataset.page === "prev") navigatePage(page - 1);
+  if(b.dataset.page === "next") navigatePage(page + 1);
+  if(b.dataset.page === "go") navigatePage(Number($("pageJump").value));
+};
+$("pagination").onchange = e => {
+  if(e.target.id === "pageJump") navigatePage(Number(e.target.value));
+};
+$("pagination").onkeydown = e => {
+  if(e.key === "Enter" && e.target.id === "pageJump"){ e.preventDefault(); navigatePage(Number(e.target.value)); }
+};
 
 // পণ্য
 function renderProducts(){
   let list = query ? PRODUCTS.filter(p => p.code.toLowerCase().includes(query) || p.name.toLowerCase().includes(query))
-                   : PRODUCTS.filter(p => cat === ALL || p.cat === cat);
+                   : PRODUCTS.filter(p => cat === ALL || categoriesOf(p).includes(cat));
   list = [...list].sort((a,b) => sortBy === "asc" ? a.price - b.price : sortBy === "desc" ? b.price - a.price : b.date.localeCompare(a.date));
+  const pageSize = Math.max(1, Math.floor(Number(PAGE_SIZE) || 20));
+  pageCount = Math.ceil(list.length / pageSize);
+  page = Math.min(page, Math.max(pageCount, 1));
+  const pageProducts = list.slice((page - 1) * pageSize, page * pageSize);
   $("title").textContent = query ? `"${query}" এর ফলাফল` : cat;
   $("count").textContent = `(${list.length}টি পণ্য)`;
-  $("grid").innerHTML = list.length ? list.map(p => {
+  $("grid").innerHTML = list.length ? pageProducts.map(p => {
     const out = p.stock === false, opt = p.options && p.options.length;
+    const desc = String(p.desc || "").trim();
     const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
     return `<article class="card">
       <div class="im" data-o="${p.code}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${imgList(p).length > 1 ? `<span class="pc">📷 ${imgList(p).length}</span>` : ""}${out ? '<span class="tag out">স্টক শেষ</span>' : off ? `<span class="tag">${off}% ছাড়</span>` : ""}</div>
       <div class="info">
         <span class="code">কোড: ${esc(p.code)}</span>
         <span class="name" data-o="${p.code}">${esc(p.name)}</span>
-        <span class="desc">${esc(p.desc)}</span>
         <span class="price num">${opt ? '<small>শুরু </small>' : ''}${CURRENCY}${p.price}${p.old ? `<s>${CURRENCY}${p.old}</s>` : ""}</span>
-        <div class="buy">${opt ? `<button class="add" data-o="${p.code}" ${out?"disabled":""}>${out ? "স্টক শেষ" : "অপশন বেছে নিন"}</button>` : `
-          <div class="qty"><button data-a="dec" data-c="${p.code}" aria-label="কমান">−</button><span class="num" id="pq-${p.code}">${pick[p.code]||1}</span><button data-a="inc" data-c="${p.code}" aria-label="বাড়ান">+</button></div>
-          <button class="add" data-a="add" data-c="${p.code}" ${out?"disabled":""}>${out ? "স্টক শেষ" : "কার্টে যোগ করুন"}</button>`}</div>
+        ${desc ? `<span class="desc"><b>বিবরণ:</b> ${esc(desc)}</span>` : ""}
+        <div class="buy">${opt ? `<button class="add" data-o="${p.code}" ${out?"disabled":""}>${out ? "স্টক শেষ" : "অপশন বেছে নিন"}</button>` : out ? `<button class="add" disabled>স্টক শেষ</button>` : quickAdd[p.code] ? `
+          <div class="qty"><button data-a="dec" data-c="${p.code}" aria-label="কমান">−</button><input class="num" type="number" min="1" step="1" inputmode="numeric" aria-label="পরিমাণ" data-a="qty" data-c="${p.code}" id="pq-${p.code}" value="${pick[p.code]||1}"><button data-a="inc" data-c="${p.code}" aria-label="বাড়ান">+</button></div>
+          <button class="add" data-a="add" data-c="${p.code}">যোগ করুন</button><button class="cancel" data-a="cancel" data-c="${p.code}" aria-label="বাতিল">×</button>` : `<button class="add" data-a="choose" data-c="${p.code}">কার্টে যোগ করুন</button>`}</div>
       </div></article>`;
   }).join("") : `<div class="empty">কোনো পণ্য পাওয়া যায়নি। অন্য কোড বা নাম দিয়ে খুঁজুন।</div>`;
+  $("pagination").innerHTML = pageCount > 1 ? `
+    <button type="button" data-page="prev" ${page===1?"disabled":""}>‹ আগের</button>
+    <span class="page-info">পৃষ্ঠা ${page} / ${pageCount}</span>
+    <label class="page-jump">পৃষ্ঠা <input id="pageJump" type="number" min="1" max="${pageCount}" step="1" value="${page}" aria-label="পৃষ্ঠা নম্বর"> / ${pageCount}</label>
+    <button type="button" data-page="go">যান</button>
+    <button type="button" data-page="next" ${page===pageCount?"disabled":""}>পরের ›</button>` : "";
+  $("pagination").classList.toggle("show", pageCount > 1);
 }
 function addCart(p, sel, qty){
   const o = optText(p, sel), k = p.code + "|" + o;
@@ -358,10 +451,23 @@ $("grid").onclick = e => {
   const o = e.target.closest("[data-o]"); if(o) return openModal(o.dataset.o);
   const b = e.target.closest("button[data-a]"); if(!b) return;
   const c = b.dataset.c, a = b.dataset.a;
+  if(a === "choose"){ quickAdd[c] = true; renderProducts(); $("pq-"+c).focus(); $("pq-"+c).select(); return; }
+  if(a === "cancel"){ delete quickAdd[c]; renderProducts(); return; }
   if(a === "inc") pick[c] = (pick[c]||1) + 1;
   if(a === "dec") pick[c] = Math.max(1, (pick[c]||1) - 1);
-  if(a === "add"){ addCart(byCode(c), {}, pick[c]||1); pick[c] = 1; }
-  $("pq-"+c).textContent = pick[c];
+  if(a === "add"){ addCart(byCode(c), {}, pick[c]||1); pick[c] = 1; delete quickAdd[c]; renderProducts(); return; }
+  const qty = $("pq-"+c);
+  if(qty) qty.value = pick[c];
+};
+$("grid").oninput = e => {
+  const input = e.target.closest('input[data-a="qty"]'); if(!input) return;
+  const qty = parseQty(input.value); if(qty !== null) pick[input.dataset.c] = qty;
+};
+$("grid").onchange = e => {
+  const input = e.target.closest('input[data-a="qty"]'); if(!input) return;
+  const qty = parseQty(input.value);
+  if(qty !== null) pick[input.dataset.c] = qty;
+  input.value = pick[input.dataset.c] || 1;
 };
 
 // পণ্যের বিস্তারিত ও অপশন
@@ -372,13 +478,15 @@ function openModal(code){
 }
 function drawModal(){
   const {p, sel, qty} = M, out = p.stock === false;
+  const desc = String(p.desc || "").trim();
   const im = imgList(p);
   $("modal").innerHTML = `<div class="gal"><img class="main" src="${esc(im[M.i])}" alt="${esc(p.name)}">${im.length > 1 ? `<button class="arr l" data-m="prev" aria-label="আগের ছবি">‹</button><button class="arr r" data-m="next" aria-label="পরের ছবি">›</button><div class="th">${im.map((u,i) => `<img class="${i===M.i?'on':''}" src="${esc(u)}" data-m="img" data-i="${i}" alt="ছবি ${i+1}">`).join("")}</div>` : ""}</div>
   <div class="md"><button class="x" data-m="close" aria-label="বন্ধ করুন">×</button>
-    <span class="code">কোড: ${esc(p.code)} • ${esc(p.cat)}</span><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
+    <span class="code">কোড: ${esc(p.code)} • ${esc(categoriesOf(p).join(", "))}</span><h3>${esc(p.name)}</h3>
     ${(p.options||[]).map(o => `<div class="og"><b>${esc(o.l)}</b><div class="chips">${o.v.map(v => `<button class="chip ${sel[o.l]===v[0]?'on':''}" data-m="opt" data-l="${esc(o.l)}" data-v="${esc(v[0])}">${esc(v[0])}${v[1] ? ` <span class="num">(${v[1]>0?'+':'−'}${CURRENCY}${Math.abs(v[1])})</span>` : ""}</button>`).join("")}</div></div>`).join("")}
-    <div class="price num" style="font-size:1.7rem">${CURRENCY}${unit(p, sel) * qty}</div>
-    <div class="buy"><div class="qty"><button data-m="dec">−</button><span class="num">${qty}</span><button data-m="inc">+</button></div>
+    <div class="price num" id="modalPrice" style="font-size:1.7rem">${CURRENCY}${unit(p, sel) * qty}</div>
+    ${desc ? `<p class="desc"><b>বিবরণ:</b> ${esc(desc)}</p>` : ""}
+    <div class="buy"><div class="qty"><button data-m="dec">−</button><input class="num" type="number" min="1" step="1" inputmode="numeric" aria-label="পরিমাণ" data-m="qty" value="${qty}"><button data-m="inc">+</button></div>
     <button class="add" data-m="add" ${out?"disabled":""}>${out ? "স্টক শেষ" : "কার্টে যোগ করুন"}</button></div>
     <a class="ask" target="_blank" rel="noopener" href="${WA}?text=${encodeURIComponent(`এই পণ্য সম্পর্কে জানতে চাই: ${p.code} - ${p.name}`)}">এই পণ্য নিয়ে হোয়াটসঅ্যাপে জিজ্ঞাসা করুন</a>
   </div>`;
@@ -386,6 +494,7 @@ function drawModal(){
 $("modal").onclick = e => {
   const b = e.target.closest("[data-m]"); if(!b) return;
   const m = b.dataset.m;
+  if(m === "qty") return;
   if(m === "close") return closeModal();
   const n = imgList(M.p).length;
   if(m === "img") M.i = +b.dataset.i;
@@ -397,30 +506,79 @@ $("modal").onclick = e => {
   if(m === "add"){ addCart(M.p, M.sel, M.qty); return closeModal(); }
   drawModal();
 };
+$("modal").oninput = e => {
+  const input = e.target.closest('input[data-m="qty"]'); if(!input) return;
+  const qty = parseQty(input.value); if(qty === null) return;
+  M.qty = qty;
+  $("modalPrice").textContent = CURRENCY + unit(M.p, M.sel) * M.qty;
+};
+$("modal").onchange = e => {
+  const input = e.target.closest('input[data-m="qty"]'); if(!input) return;
+  const qty = parseQty(input.value);
+  if(qty !== null) M.qty = qty;
+  input.value = M.qty;
+  $("modalPrice").textContent = CURRENCY + unit(M.p, M.sel) * M.qty;
+};
 const closeModal = () => $("mw").classList.remove("open");
 $("mw").onclick = e => { if(e.target.id === "mw") closeModal(); };
 
 // কার্ট
 function renderCart(){
   const keys = Object.keys(cart).filter(k => byCode(cart[k].code));
-  let total = 0, count = 0;
   $("items").innerHTML = keys.length ? keys.map(k => {
-    const it = cart[k], p = byCode(it.code); total += it.price * it.qty; count += it.qty;
+    const it = cart[k], p = byCode(it.code);
     return `<div class="item"><img src="${esc(imgOf(p))}" alt="">
       <div class="t"><b>${esc(p.name)}</b><small>কোড: ${esc(p.code)}${it.opt ? " • " + esc(it.opt) : ""}</small><small class="num">${CURRENCY}${it.price} × ${it.qty} = ${CURRENCY}${it.price*it.qty}</small></div>
-      <div class="qty"><button data-a="dec" data-k="${esc(k)}" aria-label="কমান">−</button><span class="num">${it.qty}</span><button data-a="inc" data-k="${esc(k)}" aria-label="বাড়ান">+</button></div>
+      <div class="qty"><button data-a="dec" data-k="${esc(k)}" aria-label="কমান">−</button><input class="num" type="number" min="1" step="1" inputmode="numeric" aria-label="পরিমাণ" data-a="qty" data-k="${esc(k)}" value="${it.qty}"><button data-a="inc" data-k="${esc(k)}" aria-label="বাড়ান">+</button></div>
       <button class="del" data-a="del" data-k="${esc(k)}" aria-label="মুছুন">🗑</button></div>`;
   }).join("") : `<div class="empty">আপনার কার্ট খালি।</div>`;
+  renderCartSummary();
+}
+function renderCartSummary(){
+  const keys = Object.keys(cart).filter(k => byCode(cart[k].code));
+  let total = 0;
+  keys.forEach(k => { total += cart[k].price * cart[k].qty; });
+  const count = keys.length;
   $("cnt").textContent = count; $("total").textContent = CURRENCY + total; $("orderBtn").disabled = !keys.length;
+}
+function updateCartQty(input){
+  const k = input.dataset.k, item = cart[k], qty = parseQty(input.value);
+  if(!item || qty === null) return false;
+  item.qty = qty;
+  const line = input.closest(".item").querySelector(".t small.num");
+  line.textContent = `${CURRENCY}${item.price} × ${qty} = ${CURRENCY}${item.price * qty}`;
+  renderCartSummary(); save();
+  return true;
+}
+$("items").oninput = e => {
+  const input = e.target.closest('input[data-a="qty"]'); if(input) updateCartQty(input);
+};
+$("items").onchange = e => {
+  const input = e.target.closest('input[data-a="qty"]'); if(!input) return;
+  if(!updateCartQty(input)) input.value = cart[input.dataset.k] ? cart[input.dataset.k].qty : 1;
 }
 $("items").onclick = e => {
   const b = e.target.closest("button[data-a]"); if(!b) return;
   const k = b.dataset.k, a = b.dataset.a;
   if(a === "inc") cart[k].qty++;
   if(a === "dec") cart[k].qty = Math.max(1, cart[k].qty - 1);
-  if(a === "del") delete cart[k];
+  if(a === "del"){
+    if(!window.confirm("এই পণ্যটি কার্ট থেকে মুছে ফেলতে চান?")) return;
+    delete cart[k];
+  }
   save(); renderCart();
 };
+function shakeField(field){
+  field.classList.remove("shake");
+  void field.offsetWidth;
+  field.classList.add("shake");
+}
+["cName","cPhone","cAddr"].forEach(id => {
+  $(id).oninput = () => {
+    $(id).classList.remove("invalid");
+    if(["cName","cPhone","cAddr"].every(field => $(field).value.trim())) $("err").textContent = "";
+  };
+});
 const panel = o => { $("panel").classList.toggle("open", o); $("shade").classList.toggle("open", o); };
 $("openCart").onclick = () => panel(true);
 $("closeCart").onclick = $("shade").onclick = () => panel(false);
@@ -429,18 +587,28 @@ document.onkeydown = e => { if(e.key === "Escape"){ panel(false); closeModal(); 
 // হোয়াটসঅ্যাপে অর্ডার
 $("orderBtn").onclick = () => {
   const n = $("cName").value.trim(), ph = $("cPhone").value.trim(), ad = $("cAddr").value.trim();
-  if(!n || !ph || !ad){ $("err").textContent = "নাম, মোবাইল নম্বর ও ঠিকানা দিন।"; return; }
+  if(!n || !ph || !ad){
+    $("err").textContent = "নাম, মোবাইল নম্বর ও ঠিকানা দিন।";
+    const missing = [["cName",n],["cPhone",ph],["cAddr",ad]].filter(([,value]) => !value).map(([id]) => $(id));
+    missing.forEach(field => { field.classList.add("invalid"); shakeField(field); });
+    const target = !ad ? $("cAddr") : missing[0];
+    target.focus({preventScroll:true});
+    target.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
   $("err").textContent = "";
   let total = 0;
   const lines = Object.keys(cart).filter(k => byCode(cart[k].code)).map((k, i) => {
     const it = cart[k], p = byCode(it.code); total += it.price * it.qty;
     return `${i+1}. কোড: ${p.code} | ${p.name}${it.opt ? " | " + it.opt : ""} | পরিমাণ: ${it.qty} | ${CURRENCY}${it.price * it.qty}`;
   });
-  const msg = `আসসালামু আলাইকুম, ${SHOP_NAME} থেকে আমি অর্ডার করতে চাই:\n\n${lines.join("\n")}\n\nমোট: ${CURRENCY}${total}\n\nনাম: ${n}\nমোবাইল: ${ph}\nঠিকানা: ${ad}`;
+  const msg = `আসসালামু আলাইকুম, ${SHOP_NAME} থেকে আমি অর্ডার করতে চাই:\n\n${lines.join("\n")}\n\nমোট: ${CURRENCY}${total}\n${DELIVERY_NOTE}\n\nনাম: ${n}\nমোবাইল: ${ph}\nঠিকানা: ${ad}`;
   window.open(`${WA}?text=${encodeURIComponent(msg)}`, "_blank");
 };
 
 renderCats(); renderProducts(); renderCart();
+}
+initializeStorefront();
 </script>
 </body>
 </html>

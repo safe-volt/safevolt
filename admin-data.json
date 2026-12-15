@@ -1,0 +1,241 @@
+{
+  "settings": {
+    "shopName": "Safe Volt",
+    "logoUrl": "logo.png",
+    "whatsappNumber": "8801581834535",
+    "facebookUrl": "https://www.facebook.com/profile.php?id=61592605972720&mibextid=ZbWKwL",
+    "youtubeUrl": "",
+    "tiktokUrl": "",
+    "footerLinks": [
+      { "label": "পলিসি", "href": "" },
+      { "label": "আমাদের সম্পর্কে", "href": "" },
+      { "label": "গোপনীয়তা নীতি", "href": "" },
+      { "label": "শর্তাবলী", "href": "" },
+      { "label": "রিটার্ন এবং বাতিলকরণ নীতি", "href": "" }
+    ],
+    "copyrightText": "All Rights Reserved - SAFE_VOLT_2026",
+    "pageSize": 20,
+    "heroTitle": "নিরাপদ বিদ্যুৎ, <em>নির্ভরযোগ্য</em> সেবা",
+    "heroSubtitle": "কোড বা নাম দিয়ে পণ্য খুঁজুন, পছন্দমতো অপশন বেছে নিন, তারপর এক ক্লিকে হোয়াটসঅ্যাপে অর্ডার পাঠান।",
+    "tagline": "Reliability You Need",
+    "currency": "৳",
+    "deliveryNote": "+ Delivery charge"
+  },
+  "products": [
+    {
+      "code": "0001",
+      "name": "SunPower 2600 mAh ",
+      "cat": "Battery",
+      "price": 145,
+      "old": 160,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": " SunPower inr 2600mah. Real capacity. IR 19-20",
+      "imgs": ["sunpower.jpg", "", ""]
+    },
+    {
+      "code": "0002",
+      "name": "HYLN 2000 mAh",
+      "cat": "battery",
+      "price": 100,
+      "old": 110,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": "HYLN 2000mah. real capasity. IR around 20",
+      "imgs": ["2000mah.jpg", "", ""]
+    },
+    {
+      "code": "0003",
+      "name": "Cob light",
+      "cat": "Light",
+      "price": 20,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": " 4V 30 led in a single COB",
+      "imgs": ["cob30.jpg", "", ""]
+    },
+    {
+      "code": "0004 ",
+      "name": " TP 4056",
+      "cat": "Modules",
+      "price": 20,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": "  Type-C charging. High cut, Low cut  ",
+      "imgs": ["tp4056.jpg", "", ""]
+    },
+    {
+      "code": "0005 ",
+      "name": " IP 2312 ",
+      "cat": "Modules",
+      "price": 70,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": "  Fast charging. Type C. High cut  ",
+      "imgs": ["tp2312.jpg", "", ""]
+    },
+    {
+      "code": "0006 ",
+      "name": " DC metal port ",
+      "cat": "Others",
+      "price": 35,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": " High quality, High Ampire Pass   ",
+      "imgs": ["dcmetal.jpg", "", ""]
+    },
+    {
+      "code": "0007 ",
+      "name": " DC metal port ",
+      "cat": "Others",
+      "price": 17,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": " Elegant   ",
+      "imgs": ["dcmetalblack.jpg", "", ""]
+    },
+    {
+      "code": "0008",
+      "name": " DC female port",
+      "cat": "Others",
+      "price": 10,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": "    ",
+      "imgs": ["dcfemale.jpg ", "", ""]
+    },
+    {
+      "code": "0009",
+      "name": " Cob driver ",
+      "cat": "  light",
+      "price": 60,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": "  type c, 5v output, charge indecator, high cut, low cut, swich controlling ",
+      "imgs": ["cobdriver.jpg", "", ""]
+    },
+    {
+      "code": "0010",
+      "name": " CobLED ",
+      "cat": " Light ",
+      "price": 35,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": "  50 LED in 10 cobs, Red light, Better lighting  ",
+      "imgs": ["cob50.jpg", "", ""]
+    },
+    {
+      "code": "0011 ",
+      "name": "Battery indecator ",
+      "cat": "modules",
+      "price": 70,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": "  1s to 8s level indecator  ",
+      "imgs": ["1s-8s.jpg", "", ""]
+    },
+    {
+      "code": "L001",
+      "name": "এলইডি বাল্ব",
+      "cat": "লাইট",
+      "price": 120,
+      "old": 150,
+      "date": "2026-12-10",
+      "icon": "💡",
+      "desc": "কম বিদ্যুৎ খরচে উজ্জ্বল আলো।",
+      "imgs": ["https://i.postimg.cc/3JYKYhvb/file-00000000dd4c8211aaec95a09031c64e.png", "", ""],
+      "options": [
+        { "l": "ওয়াট", "v": [["৯ ওয়াট", -20], ["১২ ওয়াট", 0], ["১৮ ওয়াট", 60]] },
+        { "l": "আলো", "v": [["ওয়ার্ম হোয়াইট", 0], ["ডে-লাইট", 0]] }
+      ]
+    },
+    {
+      "code": "L002",
+      "name": "এলইডি প্যানেল লাইট",
+      "cat": "লাইট",
+      "price": 480,
+      "date": "2026-12-05",
+      "icon": "🔆",
+      "desc": "সিলিংয়ের জন্য স্লিম ও আধুনিক ডিজাইন।",
+      "img": "https://i.postimg.cc/VsT68pRs/1200w.webp",
+      "options": [
+        { "l": "আকার", "v": [["৬ ইঞ্চি", 0], ["১২ ইঞ্চি", 350]] }
+      ]
+    },
+    {
+      "code": "S001",
+      "name": "মডুলার সুইচ বোর্ড",
+      "cat": "সুইচ ও সকেট",
+      "price": 260,
+      "date": "2026-11-28",
+      "icon": "🔌",
+      "desc": "মজবুত বডি, মসৃণ সুইচ।",
+      "img": "",
+      "options": [
+        { "l": "গ্যাং", "v": [["১ গ্যাং", 0], ["২ গ্যাং", 40], ["৪ গ্যাং", 120]] }
+      ]
+    },
+    {
+      "code": "S002",
+      "name": "৩-পিন সকেট ১৬A",
+      "cat": "সুইচ ও সকেট",
+      "price": 180,
+      "date": "2026-11-20",
+      "icon": "🔌",
+      "desc": "ভারী লোডের জন্য নিরাপদ সকেট।",
+      "img": ""
+    },
+    {
+      "code": "W001",
+      "name": "কপার ওয়্যার",
+      "cat": "তার ও ক্যাবল",
+      "price": 2400,
+      "date": "2026-12-12",
+      "icon": "🧵",
+      "desc": "খাঁটি কপার, পিভিসি ইনসুলেশন।",
+      "imgs": ["", ""],
+      "options": [
+        { "l": "রং", "v": [["লাল", 0], ["কালো", 0], ["নীল", 0]] },
+        { "l": "দৈর্ঘ্য", "v": [["৪৫ মিটার", -1150], ["৯০ মিটার", 0]] }
+      ]
+    },
+    {
+      "code": "W002",
+      "name": "এক্সটেনশন বোর্ড",
+      "cat": "তার ও ক্যাবল",
+      "price": 650,
+      "old": 750,
+      "date": "2026-12-01",
+      "icon": "🔋",
+      "desc": "ওভারলোড সুরক্ষা সহ মাল্টি সকেট।",
+      "img": "",
+      "options": [
+        { "l": "তারের দৈর্ঘ্য", "v": [["৩ মিটার", 0], ["৫ মিটার", 120]] }
+      ]
+    },
+    {
+      "code": "M001",
+      "name": "এমসিবি সার্কিট ব্রেকার",
+      "cat": "সুরক্ষা সামগ্রী",
+      "price": 420,
+      "date": "2026-12-08",
+      "icon": "🛡️",
+      "desc": "শর্ট সার্কিট ও ওভারলোড থেকে সুরক্ষা।",
+      "img": "",
+      "options": [
+        { "l": "ক্ষমতা", "v": [["১০A", 0], ["১৬A", 0], ["২০A", 30], ["৩২A", 80]] }
+      ]
+    },
+    {
+      "code": "M002",
+      "name": "সার্জ প্রটেক্টর",
+      "cat": "সুরক্ষা সামগ্রী",
+      "price": 900,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "ভোল্টেজ স্পাইক থেকে যন্ত্র রক্ষা করে।",
+      "img": "$_12.jpeg",
+      "stock": false
+    }
+  ]
+}
