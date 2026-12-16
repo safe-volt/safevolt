@@ -14,7 +14,8 @@ html{scroll-behavior:smooth}
 body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 .data-load-error{position:fixed;inset:12px 12px auto;z-index:1000;padding:14px 18px;border:1px solid #d9480f;border-radius:12px;background:#fff2eb;color:#8f2d08;box-shadow:0 6px 24px #0002}
 button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;transition:transform .16s ease,filter .16s ease}
+button:not(:disabled):active{transform:scale(.98);filter:brightness(.96)}
 :focus-visible{outline:3px solid var(--g2);outline-offset:2px}
 .num{font-family:Rajdhani,'Hind Siliguri',sans-serif}
 
@@ -59,7 +60,7 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .bar h2{font-size:1.2rem}.bar small{color:var(--mute);font-weight:400;font-size:.9rem}
 .sort{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card{-webkit-tap-highlight-color:transparent;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(45,125,9,.15)}
 .im{position:relative;cursor:pointer;overflow:hidden}
 .im img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .35s}
@@ -131,8 +132,9 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .order:disabled{opacity:.5;cursor:not-allowed}
 .mw{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(20,30,20,.55)}
 .mw.open{display:flex}
-.modal{background:#fff;border-radius:20px;width:min(760px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;animation:pop .22s}
+.modal{background:#fff;border-radius:20px;width:min(760px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;animation:modal-enter .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
+@keyframes modal-enter{from{transform:translateY(8px) scale(.985);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .gal{position:relative;background:#eef6e3;display:flex;flex-direction:column}
 .gal .main{width:100%;flex:1;object-fit:cover;min-height:260px;display:block}
 .th{display:flex;gap:6px;padding:8px;overflow-x:auto;background:#fff}
@@ -423,7 +425,12 @@ function renderCats(){
   $("cats").innerHTML = [ALL, ...new Set(PRODUCTS.flatMap(categoriesOf))].map(c => `<button class="cat ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 }
 $("cats").onclick = e => { const b = e.target.closest(".cat"); if(!b) return; cat = b.dataset.c; page = 1; $("q").value = query = ""; renderCats(); renderProducts(); $("shop").scrollIntoView({behavior:"smooth",block:"start"}); };
-$("q").oninput = e => { query = e.target.value.trim().toLowerCase(); page = 1; renderProducts(); };
+$("q").oninput = e => {
+  const startsSearch = !query;
+  query = e.target.value.trim().toLowerCase();
+  page = 1; renderProducts();
+  if(query && startsSearch) $("shop").scrollIntoView({behavior:"smooth",block:"start"});
+};
 $("sort").onchange = e => { sortBy = e.target.value; page = 1; renderProducts(); };
 function navigatePage(next){
   if(!Number.isInteger(next) || next < 1 || next > pageCount){
