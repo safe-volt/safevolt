@@ -15,10 +15,10 @@
     ],
     "copyrightText": "All Rights Reserved - SAFE-VOLT 2026",
     "pageSize": 20,
-    "showDiscountPercentage": true,
+    "showDiscountPercentage": false,
     "showSavingsAmount": true,
     "heroTitle": "SAFE VOLT, <em>নির্ভরযোগ্যতা</em> যা প্রয়োজন",
-    "heroSubtitle": "নির্ভয়ে অর্ডার করুন, মান নিয়ন্ত্রিত পণ্য দিতে আমরা প্রতিশ্রুতিবদ্ধ  ",
+    "heroSubtitle": "নির্ভয়ে অর্ডার করুন, মানসম্মত পণ্য দিতে আমরা প্রতিশ্রুতিবদ্ধ  ",
     "tagline": "Reliability You Need",
     "currency": "৳",
     "deliveryNote": "+ Delivery charge"
@@ -139,6 +139,163 @@
       "icon": "💡",
       "desc": "  1s to 8s level indecator  ",
       "imgs": ["1s-8s.jpg", "", ""]
+    }
+
+
+
+    ,
+    {
+      "code": "0012",
+      "name": "বার্লি রিং 18650",
+      "cat": "Battery",
+      "price": 2,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " 18650 মডেলের ব্যাটারির  পজিটিভ টার্মিনালে ব্যবহার করতে হয়, শর্ট সার্কিট প্রতিরোধ।",
+      "img": "12.JPG",
+      "stock": true 
+     },
+    {
+      "code": "0013",
+      "name": "বার্লি পেপার",
+      "cat": "Battery",
+      "price": 00,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " ব্যাটারির শর্ট সার্কিট প্রতিরোধ করে",
+      "img": "13.JPG",
+      "stock": true 
+    },
+    {
+      "code": "0014",
+      "name": "PWM regulator",
+      "cat": "Fan",
+      "price": 100,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " খুবই টেকসই, hitsink আছে টাই নষ্ট হয় না",
+    "img": "14.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0015",
+      "name": "RWM regulator",
+      "cat": "Fan",
+      "price": 80,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " ",
+  "img": "15.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0016",
+      "name": "PWM regulator",
+      "cat": "Fan",
+      "price": 80,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " ",
+      "img": "16.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0017",
+      "name": "Bothside Tap",
+      "cat": "Others",
+      "price": 50,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " মোটা, অনেক বেশি আঠা",
+       "img": "17.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0018",
+      "name": "Metal film register",
+      "cat": "Light",
+      "price": 10,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " 1.8 ohm.",
+     "img": "18.JPG",
+      "stock": true
+
+    },
+    {
+      "code": "0019",
+      "name": "Rocker switch mini",
+      "cat": "Others",
+      "price": 5,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "ছোট কাজে ছোট সুইচ",
+     "img": "19.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0020",
+      "name": " Fast charging module",
+      "cat": "Others",
+      "price": 90,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " QC3 ।",
+      "img": "20.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0021",
+      "name": "Metal male connector",
+      "cat": "Others",
+      "price": 30,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " উচ্চ এম্পিয়ার ধারণ।",
+    "img": "21.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0022",
+      "name": "Glue stick",
+      "cat": "Others",
+      "price": 20,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " মোটা স্বচ্ছ গ্লু স্টিক।",
+      "img": "22.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0023",
+      "name": "Battery Holder",
+      "cat": "Others",
+      "price": 5,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " 18650 মডেলের  ব্যাটারির জন্য, সিঙ্গেল ।",
+    "img": "23.JPG",
+      "stock": true 
+
+    },
+    {
+      "code": "0024",
+      "name": "20w Light plate",
+      "cat": "Light",
+      "price": 40,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": " 12v এ চলে।",
+       "img": "24.JPG",
+      "stock": true 
     }
     
   ]
