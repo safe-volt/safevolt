@@ -107,10 +107,18 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .panelBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .items{flex:none;overflow:visible;padding:6px 16px}
 .item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.item-image,.item-name{border:0;background:none;padding:0;color:inherit;text-align:left;cursor:pointer}
+.item-image{flex:none;line-height:0}
 .item img{width:56px;height:56px;border-radius:10px;object-fit:cover}
 .item .t{flex:1;min-width:0;font-size:.92rem}
-.item .t b{display:block}.item .t small{color:var(--mute);display:block}
+.item-name{display:block;width:fit-content;font:inherit;font-weight:600}
+.item .t small{color:var(--mute);display:block}
 .del{border:0;background:none;color:var(--red);font-size:1.15rem}
+.delete-confirm{margin:0 0 10px 66px;padding:9px 10px;border:1px solid #f1d0c0;border-radius:10px;background:#fff6f0;font-size:.9rem}
+.delete-confirm-actions{display:flex;gap:8px;margin-top:8px}
+.delete-confirm-actions button{flex:1;border:0;border-radius:8px;padding:7px 10px;font-weight:600}
+.delete-no{background:#e5f4dd;color:#2d6d20}
+.delete-yes{background:#d9480f;color:#fff}
 .pf{flex:none;padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:8px;background:var(--bg)}
 .pf input,.pf textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;background:#fff}
 .pf .invalid{border-color:var(--red)}
@@ -350,7 +358,7 @@ const PRODUCTS = data.products;
 const $ = id => document.getElementById(id);
 const ALL = "সব পণ্য", WA = `https://wa.me/${WHATSAPP_NUMBER}`;
 const WHOLESALE_MESSAGE = "ব্যবসায়িক উদ্দেশ্যে অধিক পরিমাণ পণ্য পাইকারি দামে নিতে চাচ্ছি। পাইকারি দাম চেয়ে খুচরা অর্ডার করবো না। খুচরা লাগলে নিয়মিত দামেই নিবো।\nআপনাদের সাথে ব্যবসা করার প্রসেস বলুন।";
-let cat = ALL, query = "", sortBy = "new", page = 1, pageCount = 1, pick = {}, quickAdd = {}, cart = {}, M = null;
+let cat = ALL, query = "", sortBy = "new", page = 1, pageCount = 1, pick = {}, quickAdd = {}, cart = {}, deleteConfirmKey = null, M = null;
 // কার্ট সেভ: প্রথমে localStorage, সেটা বন্ধ থাকলে window.name (ট্যাব খোলা থাকলে রিফ্রেশে থাকবে)
 function loadCart(){
   try { const v = localStorage.getItem("svcart"); if(v) return JSON.parse(v); } catch(e) {}
@@ -413,7 +421,7 @@ updateTopButton();
 function renderCats(){
   $("cats").innerHTML = [ALL, ...new Set(PRODUCTS.flatMap(categoriesOf))].map(c => `<button class="cat ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 }
-$("cats").onclick = e => { const b = e.target.closest(".cat"); if(!b) return; cat = b.dataset.c; page = 1; $("q").value = query = ""; renderCats(); renderProducts(); };
+$("cats").onclick = e => { const b = e.target.closest(".cat"); if(!b) return; cat = b.dataset.c; page = 1; $("q").value = query = ""; renderCats(); renderProducts(); $("shop").scrollIntoView({behavior:"smooth",block:"start"}); };
 $("q").oninput = e => { query = e.target.value.trim().toLowerCase(); page = 1; renderProducts(); };
 $("sort").onchange = e => { sortBy = e.target.value; page = 1; renderProducts(); };
 function navigatePage(next){
@@ -498,7 +506,7 @@ function renderProducts(){
 }
 function addCart(p, sel, qty){
   const o = optText(p, sel), k = p.code + "|" + o;
-  cart[k] = cart[k] || {code:p.code, opt:o, price:unit(p, sel), qty:0};
+  cart[k] = cart[k] || {code:p.code, opt:o, sel:{...sel}, price:unit(p, sel), qty:0};
   cart[k].qty += qty; save(); renderCart();
   $("openCart").classList.remove("bump"); void $("openCart").offsetWidth; $("openCart").classList.add("bump");
   toast("কার্টে যোগ হয়েছে ✓");
@@ -532,11 +540,24 @@ $("grid").onchange = e => {
 };
 
 // পণ্যের বিস্তারিত ও অপশন
-function openModal(code){
+function openModal(code, cartKey=null){
   if(Object.keys(quickAdd).length){ quickAdd = {}; renderProducts(); }
-  const p = byCode(code); M = {p, sel:{}, qty:1, i:0};
+  const p = byCode(code), cartItem = cartKey ? cart[cartKey] : null;
+  M = {p, sel:{}, qty:1, i:0, cartKey:null, returnCartScrollTop:cartItem ? $("panelBody").scrollTop : null};
   (p.options||[]).forEach(o => M.sel[o.l] = o.v[0][0]);
+  if(cartItem){
+    if(cartItem.sel && typeof cartItem.sel === "object") Object.assign(M.sel, cartItem.sel);
+    else (p.options||[]).forEach(o => {
+      const selected = o.v.find(([value]) => cartItem.opt.includes(`${o.l}: ${value}`));
+      if(selected) M.sel[o.l] = selected[0];
+    });
+  }
+  syncModalCartItem();
   drawModal(); $("mw").classList.add("open");
+}
+function syncModalCartItem(){
+  M.cartKey = Object.keys(cart).find(k => cart[k].code === M.p.code && cart[k].opt === optText(M.p, M.sel)) || null;
+  M.qty = M.cartKey ? cart[M.cartKey].qty : 1;
 }
 function drawModal(){
   const {p, sel, qty} = M, out = p.stock === false;
@@ -549,7 +570,7 @@ function drawModal(){
     <div class="price num" id="modalPrice" style="font-size:1.7rem">${CURRENCY}${unit(p, sel) * qty}</div>
     ${desc ? `<p class="desc"><b>বিবরণ:</b> ${esc(desc)}</p>` : ""}
     <div class="buy"><div class="qty"><button data-m="dec">−</button><input class="num" type="number" min="1" step="1" inputmode="numeric" aria-label="পরিমাণ" data-m="qty" value="${qty}"><button data-m="inc">+</button></div>
-    <button class="add" data-m="add" ${out?"disabled":""}>${out ? "স্টক শেষ" : "কার্টে যোগ করুন"}</button></div>
+    <button class="add" data-m="add" ${out?"disabled":""}>${out ? "স্টক শেষ" : M.cartKey ? "আপডেট করুন" : "কার্টে যোগ করুন"}</button></div>
     <a class="ask" target="_blank" rel="noopener" href="${WA}?text=${encodeURIComponent(`এই পণ্য সম্পর্কে জানতে চাই: ${p.code} - ${p.name}`)}">এই পণ্য নিয়ে হোয়াটসঅ্যাপে জিজ্ঞাসা করুন</a>
   </div>`;
 }
@@ -559,10 +580,20 @@ $("modal").onclick = e => {
   if(m === "qty") return;
   if(m === "close") return closeModal();
   if(m === "img") M.i = +b.dataset.i;
-  if(m === "opt") M.sel[b.dataset.l] = b.dataset.v;
+  if(m === "opt"){ M.sel[b.dataset.l] = b.dataset.v; syncModalCartItem(); }
   if(m === "inc") M.qty++;
   if(m === "dec") M.qty = Math.max(1, M.qty - 1);
-  if(m === "add"){ addCart(M.p, M.sel, M.qty); return closeModal(); }
+  if(m === "add"){
+    const item = M.cartKey && cart[M.cartKey];
+    if(item && item.opt === optText(M.p, M.sel)){
+      item.qty = M.qty;
+      item.sel = {...M.sel};
+      item.price = unit(M.p, M.sel);
+      save(); renderCart();
+      $("panelBody").scrollTop = M.returnCartScrollTop;
+    }else addCart(M.p, M.sel, M.qty);
+    return closeModal();
+  }
   drawModal();
 };
 $("modal").oninput = e => {
@@ -578,7 +609,11 @@ $("modal").onchange = e => {
   input.value = M.qty;
   $("modalPrice").textContent = CURRENCY + unit(M.p, M.sel) * M.qty;
 };
-const closeModal = () => $("mw").classList.remove("open");
+const closeModal = () => {
+  const returnCartScrollTop = M && M.returnCartScrollTop;
+  $("mw").classList.remove("open");
+  if(returnCartScrollTop !== null && returnCartScrollTop !== undefined) $("panelBody").scrollTop = returnCartScrollTop;
+};
 $("mw").onclick = e => { if(e.target.id === "mw") closeModal(); };
 
 // কার্ট
@@ -586,10 +621,11 @@ function renderCart(){
   const keys = Object.keys(cart).filter(k => byCode(cart[k].code));
   $("items").innerHTML = keys.length ? keys.map(k => {
     const it = cart[k], p = byCode(it.code);
-    return `<div class="item"><img src="${esc(imgOf(p))}" alt="">
-      <div class="t"><b>${esc(p.name)}</b><small>কোড: ${esc(p.code)}${it.opt ? " • " + esc(it.opt) : ""}</small><small class="num">${CURRENCY}${it.price} × ${it.qty} = ${CURRENCY}${it.price*it.qty}</small></div>
+    return `<div class="cart-line"><div class="item"><button class="item-image" data-a="details" data-k="${esc(k)}" aria-label="পণ্যের বিস্তারিত দেখুন: ${esc(p.name)}"><img src="${esc(imgOf(p))}" alt=""></button>
+      <div class="t"><button class="item-name" data-a="details" data-k="${esc(k)}"><b>${esc(p.name)}</b></button><small>কোড: ${esc(p.code)}${it.opt ? " • " + esc(it.opt) : ""}</small><small class="num">${CURRENCY}${it.price} × ${it.qty} = ${CURRENCY}${it.price*it.qty}</small></div>
       <div class="qty"><button data-a="dec" data-k="${esc(k)}" aria-label="কমান">−</button><input class="num" type="number" min="1" step="1" inputmode="numeric" aria-label="পরিমাণ" data-a="qty" data-k="${esc(k)}" value="${it.qty}"><button data-a="inc" data-k="${esc(k)}" aria-label="বাড়ান">+</button></div>
-      <button class="del" data-a="del" data-k="${esc(k)}" aria-label="মুছুন">🗑</button></div>`;
+      <button class="del" data-a="del" data-k="${esc(k)}" aria-label="মুছুন">🗑</button></div>
+      ${deleteConfirmKey === k ? `<div class="delete-confirm"><span>এই পণ্যটি মুছতে চান?</span><div class="delete-confirm-actions"><button class="delete-no" data-a="cancel-del" data-k="${esc(k)}">না</button><button class="delete-yes" data-a="confirm-del" data-k="${esc(k)}">হ্যাঁ, মুছুন</button></div></div>` : ""}</div>`;
   }).join("") : `<div class="empty">আপনার কার্ট খালি।</div>`;
   renderCartSummary();
 }
@@ -619,12 +655,12 @@ $("items").onchange = e => {
 $("items").onclick = e => {
   const b = e.target.closest("button[data-a]"); if(!b) return;
   const k = b.dataset.k, a = b.dataset.a;
+  if(a === "details"){ const item = cart[k]; if(item) return openModal(item.code, k); return; }
+  if(a === "del"){ deleteConfirmKey = k; renderCart(); return; }
+  if(a === "cancel-del"){ deleteConfirmKey = null; renderCart(); return; }
+  if(a === "confirm-del"){ delete cart[k]; deleteConfirmKey = null; save(); renderCart(); return; }
   if(a === "inc") cart[k].qty++;
   if(a === "dec") cart[k].qty = Math.max(1, cart[k].qty - 1);
-  if(a === "del"){
-    if(!window.confirm("এই পণ্যটি কার্ট থেকে মুছে ফেলতে চান?")) return;
-    delete cart[k];
-  }
   save(); renderCart();
 };
 function shakeField(field){
