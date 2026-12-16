@@ -387,6 +387,7 @@ const imgList = p => (p.imgs && p.imgs.length ? p.imgs : [p.img || ""]).map((u,i
 const imgOf = p => imgList(p)[0];
 const unit = (p, sel) => p.price + (p.options||[]).reduce((s,o) => s + (o.v.find(x => x[0] === sel[o.l]) || [0,0])[1], 0);
 const optText = (p, sel) => (p.options||[]).map(o => `${o.l}: ${sel[o.l]}`).join(", ");
+const cartKeyFor = (p, sel) => Object.keys(cart).find(k => cart[k].code === p.code && cart[k].opt === optText(p, sel)) || null;
 function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 1600); }
 
 // স্থির অংশ
@@ -481,6 +482,7 @@ function renderProducts(){
   $("count").textContent = `(${list.length}টি পণ্য)`;
   $("grid").innerHTML = list.length ? pageProducts.map(p => {
     const out = p.stock === false, opt = p.options && p.options.length;
+    const cartKey = opt ? null : cartKeyFor(p, {});
     const desc = String(p.desc || "").trim();
     const off = SHOW_DISCOUNT_PERCENTAGE && p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
     const savings = SHOW_SAVINGS_AMOUNT && p.old > p.price ? p.old - p.price : 0;
@@ -493,7 +495,7 @@ function renderProducts(){
         ${desc ? `<span class="desc"><b>বিবরণ:</b> ${esc(desc)}</span>` : ""}
         <div class="buy">${opt ? `<button class="add" data-o="${p.code}" ${out?"disabled":""}>${out ? "স্টক শেষ" : "অপশন বেছে নিন"}</button>` : out ? `<button class="add" disabled>স্টক শেষ</button>` : quickAdd[p.code] ? `
           <div class="qty"><button data-a="dec" data-c="${p.code}" aria-label="কমান">−</button><input class="num" type="number" min="1" step="1" inputmode="numeric" aria-label="পরিমাণ" data-a="qty" data-c="${p.code}" id="pq-${p.code}" value="${pick[p.code]||1}"><button data-a="inc" data-c="${p.code}" aria-label="বাড়ান">+</button></div>
-          <button class="add" data-a="add" data-c="${p.code}">যোগ করুন</button>` : `<button class="add" data-a="choose" data-c="${p.code}">কার্টে যোগ করুন</button>`}</div>
+          <button class="add" data-a="add" data-c="${p.code}">${cartKey ? "আপডেট করুন" : "যোগ করুন"}</button>` : `<button class="add" data-a="choose" data-c="${p.code}">কার্টে যোগ করুন</button>`}</div>
       </div></article>`;
   }).join("") : `<div class="empty">কোনো পণ্য পাওয়া যায়নি। সঠিক কোড বা নাম দিয়ে খুঁজুন।</div>`;
   $("pagination").innerHTML = pageCount > 1 ? `
@@ -521,10 +523,24 @@ $("grid").onclick = e => {
     return;
   }
   const c = b.dataset.c, a = b.dataset.a;
-  if(a === "choose"){ quickAdd = {[c]:true}; renderProducts(); return; }
+  if(a === "choose"){
+    const p = byCode(c), cartKey = cartKeyFor(p, {});
+    quickAdd = {[c]:true};
+    pick[c] = cartKey ? cart[cartKey].qty : 1;
+    renderProducts(); return;
+  }
   if(a === "inc") pick[c] = (pick[c]||1) + 1;
   if(a === "dec") pick[c] = Math.max(1, (pick[c]||1) - 1);
-  if(a === "add"){ addCart(byCode(c), {}, pick[c]||1); pick[c] = 1; delete quickAdd[c]; renderProducts(); return; }
+  if(a === "add"){
+    const p = byCode(c), qty = pick[c]||1, cartKey = cartKeyFor(p, {});
+    if(cartKey){
+      cart[cartKey].qty = qty;
+      cart[cartKey].sel = {};
+      cart[cartKey].price = unit(p, {});
+      save(); renderCart(); toast("কার্টে আপডেট হয়েছে ✓");
+    }else addCart(p, {}, qty);
+    pick[c] = 1; delete quickAdd[c]; renderProducts(); return;
+  }
   const qty = $("pq-"+c);
   if(qty) qty.value = pick[c];
 };
@@ -556,7 +572,7 @@ function openModal(code, cartKey=null){
   drawModal(); $("mw").classList.add("open");
 }
 function syncModalCartItem(){
-  M.cartKey = Object.keys(cart).find(k => cart[k].code === M.p.code && cart[k].opt === optText(M.p, M.sel)) || null;
+  M.cartKey = cartKeyFor(M.p, M.sel);
   M.qty = M.cartKey ? cart[M.cartKey].qty : 1;
 }
 function drawModal(){
