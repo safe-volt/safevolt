@@ -74,6 +74,7 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .price{font-weight:700;color:#3f8428;font-size:1.3rem}
 .price s{color:#999;font-size:.95rem;font-weight:600;margin-left:6px}
 .price small{font-family:'Hind Siliguri';font-size:.8rem;color:var(--mute);font-weight:400}
+.savings{font-size:.95rem;font-weight:600;color:#3f8428;margin-left:6px;white-space:nowrap}
 .buy{display:flex;gap:8px;margin-top:8px}
 .info .buy{margin-top:auto;padding-top:8px}
 .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff}
@@ -85,7 +86,6 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .add{flex:1;border:0;background:linear-gradient(135deg,#9bdb78,#7bc75a);color:#1f4b16;border-radius:10px;font-weight:600;padding:8px}
 .add:hover{filter:brightness(1.08)}
 .add:disabled{background:#bbb;cursor:not-allowed}
-.cancel{border:0;background:none;color:var(--mute);font-size:1.35rem;padding:0 6px}
 .empty{text-align:center;color:var(--mute);padding:50px 10px;grid-column:1/-1}
 .pagination{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px auto 0}
 .pagination.show{display:flex}
@@ -131,7 +131,8 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .th img{width:54px;height:54px;flex:none;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.65}
 .th img.on{border-color:var(--g);opacity:1}
 .md{padding:20px;display:flex;flex-direction:column;gap:8px}
-.md .x{position:sticky;top:8px;align-self:flex-end;z-index:3;margin:-8px -8px -42px 0;background:#fff;border-radius:50%;width:34px;height:34px}
+.md .x{position:sticky;top:8px;align-self:flex-end;z-index:3;margin:-8px -8px -42px 0;background:#eaf6dc;border:1px solid #cfe5bd;border-radius:50%;color:#355b2a;width:38px;height:38px;box-shadow:0 2px 8px rgba(35,40,38,.16)}
+.md .x:hover{background:#d9efc6}
 .md h3{font-size:1.3rem}
 .md .buy{position:sticky;bottom:0;z-index:2;margin-top:auto;padding:10px 0;background:#fff;border-top:1px solid var(--line)}
 .og b{display:block;font-size:.9rem;margin-bottom:4px}
@@ -199,7 +200,6 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
   .card .buy{gap:4px;flex-wrap:wrap}
   .card .buy .qty{width:100%;justify-content:center}
   .card .buy .add{min-width:0;padding:8px 4px}
-  .card .buy .cancel{width:26px;padding:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -311,6 +311,7 @@ async function initializeStorefront() {
     const productsValid = Array.isArray(data.products) && data.products.every(validProduct);
     if (!Number.isSafeInteger(settings.pageSize) || settings.pageSize < 1 ||
         (settings.showDiscountPercentage !== undefined && typeof settings.showDiscountPercentage !== "boolean") ||
+        (settings.showSavingsAmount !== undefined && typeof settings.showSavingsAmount !== "boolean") ||
         !Array.isArray(settings.footerLinks) ||
         !settings.footerLinks.every(link => link && typeof link.label === "string" && typeof link.href === "string") ||
         !productsValid ||
@@ -338,6 +339,7 @@ const FOOTER_LINKS = settings.footerLinks;
 const COPYRIGHT_TEXT = settings.copyrightText;
 const PAGE_SIZE = settings.pageSize;
 const SHOW_DISCOUNT_PERCENTAGE = settings.showDiscountPercentage !== false;
+const SHOW_SAVINGS_AMOUNT = settings.showSavingsAmount !== false;
 const HERO_TITLE = settings.heroTitle;
 const HERO_SUB = settings.heroSubtitle;
 const TAGLINE = settings.tagline;
@@ -473,16 +475,17 @@ function renderProducts(){
     const out = p.stock === false, opt = p.options && p.options.length;
     const desc = String(p.desc || "").trim();
     const off = SHOW_DISCOUNT_PERCENTAGE && p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+    const savings = SHOW_SAVINGS_AMOUNT && p.old > p.price ? p.old - p.price : 0;
     return `<article class="card" data-code="${esc(p.code)}">
       <div class="im" data-o="${p.code}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${out ? '<span class="tag out">স্টক শেষ</span>' : off ? `<span class="tag">${off}% ছাড়</span>` : ""}</div>
       <div class="info">
         <span class="code">কোড: ${esc(p.code)}</span>
         <span class="name" data-o="${p.code}">${esc(p.name)}</span>
-        <span class="price num">${opt ? '<small>শুরু </small>' : ''}${CURRENCY}${p.price}${p.old ? `<s>${CURRENCY}${p.old}</s>` : ""}</span>
+        <span class="price num">${opt ? '<small>শুরু </small>' : ''}${CURRENCY}${p.price}${p.old ? `<s>${CURRENCY}${p.old}</s>` : ""}${savings ? `<span class="savings">${CURRENCY}${savings} বাঁচলো</span>` : ""}</span>
         ${desc ? `<span class="desc"><b>বিবরণ:</b> ${esc(desc)}</span>` : ""}
         <div class="buy">${opt ? `<button class="add" data-o="${p.code}" ${out?"disabled":""}>${out ? "স্টক শেষ" : "অপশন বেছে নিন"}</button>` : out ? `<button class="add" disabled>স্টক শেষ</button>` : quickAdd[p.code] ? `
           <div class="qty"><button data-a="dec" data-c="${p.code}" aria-label="কমান">−</button><input class="num" type="number" min="1" step="1" inputmode="numeric" aria-label="পরিমাণ" data-a="qty" data-c="${p.code}" id="pq-${p.code}" value="${pick[p.code]||1}"><button data-a="inc" data-c="${p.code}" aria-label="বাড়ান">+</button></div>
-          <button class="add" data-a="add" data-c="${p.code}">যোগ করুন</button><button class="cancel" data-a="cancel" data-c="${p.code}" aria-label="বাতিল">×</button>` : `<button class="add" data-a="choose" data-c="${p.code}">কার্টে যোগ করুন</button>`}</div>
+          <button class="add" data-a="add" data-c="${p.code}">যোগ করুন</button>` : `<button class="add" data-a="choose" data-c="${p.code}">কার্টে যোগ করুন</button>`}</div>
       </div></article>`;
   }).join("") : `<div class="empty">কোনো পণ্য পাওয়া যায়নি। সঠিক কোড বা নাম দিয়ে খুঁজুন।</div>`;
   $("pagination").innerHTML = pageCount > 1 ? `
@@ -510,8 +513,7 @@ $("grid").onclick = e => {
     return;
   }
   const c = b.dataset.c, a = b.dataset.a;
-  if(a === "choose"){ quickAdd[c] = true; renderProducts(); return; }
-  if(a === "cancel"){ delete quickAdd[c]; renderProducts(); return; }
+  if(a === "choose"){ quickAdd = {[c]:true}; renderProducts(); return; }
   if(a === "inc") pick[c] = (pick[c]||1) + 1;
   if(a === "dec") pick[c] = Math.max(1, (pick[c]||1) - 1);
   if(a === "add"){ addCart(byCode(c), {}, pick[c]||1); pick[c] = 1; delete quickAdd[c]; renderProducts(); return; }
@@ -531,6 +533,7 @@ $("grid").onchange = e => {
 
 // পণ্যের বিস্তারিত ও অপশন
 function openModal(code){
+  if(Object.keys(quickAdd).length){ quickAdd = {}; renderProducts(); }
   const p = byCode(code); M = {p, sel:{}, qty:1, i:0};
   (p.options||[]).forEach(o => M.sel[o.l] = o.v[0][0]);
   drawModal(); $("mw").classList.add("open");
@@ -637,6 +640,18 @@ function focusCheckoutField(field){
   body.scrollTop = Math.max(0, fieldTop - 12);
   field.focus({preventScroll:true});
 }
+function focusCheckoutGroup(fields, firstMissing){
+  const body = $("panelBody"), firstField = $("cName");
+  const formTop = firstField.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
+  fields.forEach(field => {
+    field.classList.add("invalid");
+    field.setAttribute("aria-invalid","true");
+    shakeField(field);
+  });
+  body.style.paddingBottom = `${body.clientHeight}px`;
+  body.scrollTop = Math.max(0, formTop - 12);
+  firstMissing.focus({preventScroll:true});
+}
 ["cName","cPhone","cAddr"].forEach(id => {
   $(id).addEventListener("blur", () => {
     window.setTimeout(() => {
@@ -645,6 +660,7 @@ function focusCheckoutField(field){
   });
   $(id).oninput = () => {
     $(id).classList.remove("invalid");
+    $(id).removeAttribute("aria-invalid");
     if(["cName","cPhone","cAddr"].every(field => $(field).value.trim())) $("err").textContent = "";
   };
 });
@@ -662,10 +678,9 @@ $("orderBtn").onclick = () => {
   const n = $("cName").value.trim(), phoneInput = $("cPhone").value.trim(), ph = normalizePhone(phoneInput), ad = $("cAddr").value.trim();
   if(!n || !phoneInput || !ad){
     $("err").textContent = "নাম, মোবাইল নম্বর ও ঠিকানা দিন।";
-    const missing = [["cName",n],["cPhone",ph],["cAddr",ad]].filter(([,value]) => !value).map(([id]) => $(id));
-    missing.forEach(field => { field.classList.add("invalid"); shakeField(field); });
-    const target = !ad ? $("cAddr") : missing[0];
-    focusCheckoutField(target);
+    const fields = ["cName","cPhone","cAddr"].map(id => $(id));
+    const firstMissing = fields.find(field => !field.value.trim());
+    focusCheckoutGroup(fields, firstMissing);
     return;
   }
   if(!/^\d{11}$/.test(ph)){
