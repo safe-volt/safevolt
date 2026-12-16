@@ -111,7 +111,7 @@ main{max-width:1180px;margin:auto;padding:18px 14px 50px;scroll-margin-top:110px
 .item .t{flex:1;min-width:0;font-size:.92rem}
 .item .t b{display:block}.item .t small{color:var(--mute);display:block}
 .del{border:0;background:none;color:var(--red);font-size:1.15rem}
-.pf{flex:none;padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:8px;background:var(--bg)}
+.pf{position:sticky;top:0;z-index:5;flex:none;padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:8px;background:var(--bg)}
 .pf input,.pf textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;background:#fff}
 .pf .invalid{border-color:var(--red)}
 .err{color:var(--red);font-size:.85rem;min-height:1em}
@@ -262,13 +262,13 @@ footer{background:var(--ink);color:#cfd8d1;padding:14px 14px 72px}
 <aside class="panel" id="panel" aria-label="কার্ট">
   <div class="ph"><span>আপনার কার্ট</span><button class="x" id="closeCart" aria-label="বন্ধ করুন">×</button></div>
   <div class="panelBody" id="panelBody">
-    <div class="items" id="items"></div>
     <div class="pf">
       <input id="cName" placeholder="আপনার নাম *" autocomplete="name">
       <input id="cPhone" type="tel" inputmode="numeric" placeholder="মোবাইল নম্বর *" autocomplete="tel">
       <textarea id="cAddr" rows="2" placeholder="ঠিকানা *" autocomplete="street-address"></textarea>
       <div class="err" id="err"></div>
     </div>
+    <div class="items" id="items"></div>
   </div>
   <div class="checkoutBar">
     <div class="total"><span>মোট</span><span class="totalAmount"><span class="num" id="total"></span><small id="deliveryNote"></small></span></div>
@@ -664,7 +664,7 @@ $("orderBtn").onclick = () => {
     $("err").textContent = "নাম, মোবাইল নম্বর ও ঠিকানা দিন।";
     const missing = [["cName",n],["cPhone",ph],["cAddr",ad]].filter(([,value]) => !value).map(([id]) => $(id));
     missing.forEach(field => { field.classList.add("invalid"); shakeField(field); });
-    const target = !ad ? $("cAddr") : missing[0];
+    const target = missing[0];
     focusCheckoutField(target);
     return;
   }
