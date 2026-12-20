@@ -285,7 +285,308 @@
       "desc": " 12v এ চলে।",
       "img": "24.jpg",
       "stock": true 
+    },  
+
+
+    
+    {
+      "code": "0025",
+      "name": "screw Male connector",
+      "cat": "Others",
+      "price": 25,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "স্ক্রু দিয়ে সহজেই তার সংযোগ দেওয়া যায়",
+      "img": "25.jpg",
+      "stock": true
+    },
+    {
+      "code": "0026",
+      "name": "touch sense switch",
+      "cat": "Module",
+      "price": 30,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "চার্জ করে সুইচিং এর কাজ করা যায়।",
+      "img": "26.jpg",
+      "stock": true
+    },
+    {
+      "code": "0027",
+      "name": "Active balancer",
+      "cat": "BMS & AB",
+      "price": 350,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "6A active balancer । সুপার ক্যাপাসিটির বেসড এক্টিভ ব্যালেন্সের। 4S connectivity , 3s ও কাজ করে।",
+      "img": "27.jpg",
+      "stock": true
+    },
+    {
+      "code": "0028",
+      "name": "5v Relay",
+      "cat": "Others",
+      "price": 50,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "5v এ রিলে কয়েল চালু হয়। এটাতে এক্সট্রা পিন আছে, লো ভোল্ট এ সিগন্যাল নিয়ে রিলে সুইচিং করা যায়।",
+      "img": "28.jpg",
+      "stock": true
+    },
+    {
+      "code": "0029",
+      "name": "নিকেল 5mm×0.10mm",
+      "cat": "Others",
+      "price": 280,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "18650 মডেল ও 21700 মডেলের ব্যাটারির জন্য আদর্শ নিকেল স্ট্রিপ",
+      "img": "29.jpg",
+      "stock": true
+    },
+    {
+      "code": "0030",
+      "name": "USB LED",
+      "cat": "Light",
+      "price": 50,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "5V এর যেকোনো চার্জার দিয়ে এই এলইডি লাইট জ্বালানো যায়।",
+      "img": "30.jpg",
+      "stock": true
+    },
+    {
+      "code": "0031",
+      "name": "টাইপ C female",
+      "cat": "Others",
+      "price": 20,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "টাইপ C female পোর্ট , এক্সটেনশন হিসাবে কাজ করে।",
+      "img": "31.jpg",
+      "stock": true
+    },
+    {
+      "code": "0032",
+      "name": "Active Balancer",
+      "cat": "BMS & AB",
+      "price": 280,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "সুপার ক্যাপাসিটির বেসড 4s এক্টিভ বালান্সের",
+      "img": "32.jpg",
+      "stock": true
+    },
+    {
+      "code": "0033",
+      "name": "XT60 DC connector",
+      "cat": "Others",
+      "price": 40,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "হাই dc কারেন্ট পাস",
+      "img": "33.jpg",
+      "stock": true
+    },
+    {
+      "code": "0034",
+      "name": "2 position switch",
+      "cat": "Others",
+      "price": 20,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "On off on",
+      "img": "34.jpg",
+      "stock": true
+    },
+    {
+      "code": "0035",
+      "name": "XT30 DC connector",
+      "cat": "Others",
+      "price": 35,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "35.jpg",
+      "stock": true
+    },
+    {
+      "code": "0036",
+      "name": "BMS 10A",
+      "cat": "BMS & AB",
+      "price": 80,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "10A BMS",
+      "img": "36.jpg",
+      "stock": true
+    },
+    {
+      "code": "0037",
+      "name": "Push switch",
+      "cat": "Others",
+      "price": 25,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "push on, push out off",
+      "img": "37.jpg",
+      "stock": true
+    },
+    {
+      "code": "0038",
+      "name": "Touch light driver",
+      "cat": "Light",
+      "price": 70,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "টাচ করে লাইট on / off করা যায়। চার্জ দেওয়া যায়। আলো কমানো , বাড়ানো যায়।",
+      "img": "38.jpg",
+      "stock": true
+    },
+    {
+      "code": "0039",
+      "name": "strip light",
+      "cat": "Light",
+      "price": 20,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "4v",
+      "img": "39.jpg",
+      "stock": true
+    },
+    {
+      "code": "0040",
+      "name": "সিরামিক রেজিস্টর",
+      "cat": "Others",
+      "price": 15,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "40.jpg",
+      "stock": true
+    },
+    {
+      "code": "0041",
+      "name": "mini heatsinks",
+      "cat": "Others",
+      "price": 5,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "41.jpg",
+      "stock": true
+    },
+    {
+      "code": "0042",
+      "name": "Rocker switch",
+      "cat": "Others",
+      "price": 10,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "42.jpg",
+      "stock": true
+    },
+    {
+      "code": "0043",
+      "name": "RC product charging module",
+      "cat": "Others",
+      "price": 200,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "79w PD support",
+      "img": "43.jpg",
+      "stock": true
+    },
+    {
+      "code": "0044",
+      "name": "5000mah battery",
+      "cat": "Battery",
+      "price": 350,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "44.jpg",
+      "stock": true
+    },
+    {
+      "code": "0045",
+      "name": "10A BMS",
+      "cat": "BMS & AB",
+      "price": 80,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "45.jpg",
+      "stock": true
+    },
+    {
+      "code": "0046",
+      "name": "Relay",
+      "cat": "Others",
+      "price": 30,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "46.jpg",
+      "stock": true
+    },
+    {
+      "code": "0047",
+      "name": "Power bank module",
+      "cat": "Modules",
+      "price": 50,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "47.jpg",
+      "stock": true
+    },
+    {
+      "code": "0048",
+      "name": "Volt মিটার",
+      "cat": "Fan",
+      "price": 75,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "",
+      "img": "48.jpg",
+      "stock": true
+    },
+    {
+      "code": "0049",
+      "name": "lithium Charger circuit",
+      "cat": "Charger",
+      "price": 150,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "12.6 v 2A , auto cut",
+      "img": "49.jpg",
+      "stock": true
+    },
+    {
+      "code": "0050",
+      "name": "BiGMAX charger",
+      "cat": "Charger",
+      "price": 300,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "12.6V 3A auto cut",
+      "img": "50.jpg",
+      "stock": true
+    },
+    {
+      "code": "0051",
+      "name": "Areo Charger",
+      "cat": "Charger",
+      "price": 220,
+      "date": "2026-10-30",
+      "icon": "⚡",
+      "desc": "12.6v 2A auto cut",
+      "img": "51.jpg",
+      "stock": true
     }
+
     
 
     
